@@ -1,5 +1,5 @@
 import { supabase } from './supabase'
-import { Order, OrderSide, OrderType, Position } from '../types/trading'
+import { OrderSide, OrderType } from '../types/trading'
 import { SYMBOLS } from '../config/assets'
 import {
   calculateMarginRequired,
