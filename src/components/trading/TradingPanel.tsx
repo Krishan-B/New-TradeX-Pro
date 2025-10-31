@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Select, NumberInput, Button } from '@mantine/core'
 import { useTradingStore } from '../../store/tradingStore'
 import { usePortfolioStore } from '../../store/portfolioStore'
