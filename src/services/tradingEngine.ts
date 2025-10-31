@@ -272,7 +272,7 @@ export async function updatePositionPnL(
       .eq('id', positionId)
 
     // Check if position should be closed (SL/TP hit)
-    const { shouldClose, reason } = shouldClosePosition(
+    const { shouldClose } = shouldClosePosition(
       { ...position, current_price: currentPrice },
       currentPrice
     )
