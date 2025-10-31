@@ -3,9 +3,8 @@ import { Tabs, Table, Button, Modal, TextInput, Select, Textarea, Badge, Alert, 
 import { useAuthStore } from '../store/authStore'
 import { supabase } from '../services/supabase'
 import { UserProfile, KYCDocument } from '../types/user'
-import { BalanceAdjustment } from '../types/admin'
 import { fetchPendingKYC, fetchUserKYCDocuments, getKYCDocumentURL, approveKYC, rejectKYC, getKYCStats } from '../services/kyc'
-import { formatCurrency, formatDate } from '../utils/formatting'
+import { formatDate } from '../utils/formatting'
 
 export default function Admin() {
   const { user, profile, logout } = useAuthStore()
