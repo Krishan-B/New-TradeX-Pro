@@ -1,4 +1,4 @@
-import { UserProfile, KYCDocument, Transaction } from './user'
+import { UserProfile, KYCDocument } from './user'
 
 export interface KYCReviewData {
   user: UserProfile
