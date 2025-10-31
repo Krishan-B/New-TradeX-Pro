@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import { TextInput, PasswordInput, Button, Checkbox, Select, FileInput, Textarea, Radio, Alert, Stepper, Progress } from '@mantine/core'
+import { TextInput, PasswordInput, Button, Checkbox, Select, FileInput, Radio, Alert, Stepper } from '@mantine/core'
 import { supabase } from '../services/supabase'
 import { validateEmail, validatePassword, validateAge, validateKYCFile } from '../utils/validation'
 
