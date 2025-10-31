@@ -1,4 +1,4 @@
-import { Symbol, Position, AssetClass, OrderSide } from '../types/trading'
+import { Position, AssetClass, OrderSide } from '../types/trading'
 import { SYMBOLS } from '../config/assets'
 import { SLIPPAGE_RANGES } from '../config/constants'
 
