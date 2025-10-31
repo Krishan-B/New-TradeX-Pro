@@ -542,7 +542,7 @@ export default function Admin() {
                   min={0.01}
                   max={1000000}
                   step={100}
-                  precision={2}
+                  decimalScale={2}
                   className="mb-4"
                   prefix="$"
                 />
