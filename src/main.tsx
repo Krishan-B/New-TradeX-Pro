@@ -11,7 +11,6 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <MantineProvider
       theme={{
-        colorScheme: 'dark',
         colors: {
           dark: [
             '#e0e0e0',
