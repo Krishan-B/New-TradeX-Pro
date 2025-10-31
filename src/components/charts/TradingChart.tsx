@@ -69,7 +69,7 @@ export default function TradingChart() {
       const data = chartData.get(dataKey)
 
       if (data && data.length > 0) {
-        seriesRef.current.setData(data)
+        seriesRef.current.setData(data as any)
       }
     }
   }, [selectedSymbol, fetchChartData, chartData])
