@@ -6,7 +6,7 @@ import { useMarketDataStore } from '../../store/marketDataStore'
 import { SYMBOLS } from '../../config/assets'
 import { calculateMarginRequired, calculatePotentialRisk, calculateRiskRewardRatio, hasSufficientMargin } from '../../utils/calculations'
 import { formatCurrency, formatLeverage } from '../../utils/formatting'
-import { validateVolume, validateSLTP } from '../../utils/validation'
+import { validateVolume } from '../../utils/validation'
 
 export default function TradingPanel() {
   const {
