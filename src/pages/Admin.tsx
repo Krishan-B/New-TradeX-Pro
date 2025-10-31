@@ -140,7 +140,7 @@ export default function Admin() {
     setLoading(true)
     setError(null)
 
-    const { success: approvalSuccess, error: approvalError } = await approveKYC({
+    const { error: approvalError } = await approveKYC({
       userId: selectedUser.id,
       initialBalance,
       reviewedBy: user.id,
@@ -168,7 +168,7 @@ export default function Admin() {
     setLoading(true)
     setError(null)
 
-    const { success: rejectionSuccess, error: rejectionError } = await rejectKYC({
+    const { error: rejectionError } = await rejectKYC({
       userId: selectedUser.id,
       rejectionReason,
       reviewedBy: user.id,
