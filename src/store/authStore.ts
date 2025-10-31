@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { supabase } from '../services/supabase'
-import { UserProfile, Admin } from '../types/user'
+import { UserProfile } from '../types/user'
 import { User } from '@supabase/supabase-js'
 
 interface AuthState {
