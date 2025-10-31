@@ -150,7 +150,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     set({ isLoading: false })
 
     // Listen for auth changes
-    supabase.auth.onAuthStateChange(async (event, session) => {
+    supabase.auth.onAuthStateChange(async (_event, session) => {
       if (session?.user) {
         set({ user: session.user, isAuthenticated: true })
         await get().fetchProfile()
