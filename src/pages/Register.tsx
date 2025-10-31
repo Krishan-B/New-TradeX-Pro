@@ -165,7 +165,7 @@ export default function Register() {
       return false
     }
 
-    const ageValidation = validateAge(formData.dateOfBirth)
+    const ageValidation = validateDateOfBirth(formData.dateOfBirth)
     if (!ageValidation.isValid) {
       setError(ageValidation.error!)
       return false
