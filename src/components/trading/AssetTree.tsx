@@ -1,48 +1,45 @@
-import { useState } from 'react'
-import { TextInput } from '@mantine/core'
-import { SYMBOLS_BY_ASSET_CLASS, ASSET_CLASS_CONFIG, SYMBOLS } from '../../config/assets'
-import { useTradingStore } from '../../store/tradingStore'
-import { useMarketDataStore } from '../../store/marketDataStore'
-import { AssetClass } from '../../types/trading'
-import { formatPrice, formatPercent } from '../../utils/formatting'
+import { useState } from 'react';
+import { TextInput } from '@mantine/core';
+import { SYMBOLS_BY_ASSET_CLASS, ASSET_CLASS_CONFIG, SYMBOLS } from '../../config/assets';
+import { useTradingStore } from '../../store/tradingStore';
+import { useMarketDataStore } from '../../store/marketDataStore';
+import { AssetClass } from '../../types/trading';
+import { formatPrice, formatPercent } from '../../utils/formatting';
 
 export default function AssetTree() {
-  const [searchQuery, setSearchQuery] = useState('')
+  const [searchQuery, setSearchQuery] = useState('');
   const [expandedCategories, setExpandedCategories] = useState<Set<AssetClass>>(
     new Set(['forex', 'stocks', 'crypto'])
-  )
+  );
 
-  const { selectedSymbol, selectSymbol } = useTradingStore()
-  const { prices } = useMarketDataStore()
+  const { selectedSymbol, selectSymbol } = useTradingStore();
+  const { prices } = useMarketDataStore();
 
   const toggleCategory = (category: AssetClass) => {
     setExpandedCategories((prev) => {
-      const newSet = new Set(prev)
+      const newSet = new Set(prev);
       if (newSet.has(category)) {
-        newSet.delete(category)
+        newSet.delete(category);
       } else {
-        newSet.add(category)
+        newSet.add(category);
       }
-      return newSet
-    })
-  }
+      return newSet;
+    });
+  };
 
   const handleSymbolClick = (symbol: string) => {
-    selectSymbol(symbol)
-  }
+    selectSymbol(symbol);
+  };
 
   // Filter symbols based on search query
   const filterSymbols = (symbols: string[]) => {
-    if (!searchQuery) return symbols
-    const query = searchQuery.toLowerCase()
+    if (!searchQuery) return symbols;
+    const query = searchQuery.toLowerCase();
     return symbols.filter((symbol) => {
-      const config = SYMBOLS[symbol]
-      return (
-        symbol.toLowerCase().includes(query) ||
-        config.name.toLowerCase().includes(query)
-      )
-    })
-  }
+      const config = SYMBOLS[symbol];
+      return symbol.toLowerCase().includes(query) || config.name.toLowerCase().includes(query);
+    });
+  };
 
   return (
     <div className="h-full bg-bg-primary border-r border-border-color flex flex-col">
@@ -60,14 +57,14 @@ export default function AssetTree() {
       {/* Asset Categories */}
       <div className="flex-1 overflow-y-auto">
         {Object.entries(SYMBOLS_BY_ASSET_CLASS).map(([category, symbols]) => {
-          const assetClass = category as AssetClass
-          const config = ASSET_CLASS_CONFIG[assetClass]
-          const isExpanded = expandedCategories.has(assetClass)
-          const filteredSymbols = filterSymbols(symbols)
+          const assetClass = category as AssetClass;
+          const config = ASSET_CLASS_CONFIG[assetClass];
+          const isExpanded = expandedCategories.has(assetClass);
+          const filteredSymbols = filterSymbols(symbols);
 
           // Hide category if no symbols match search
           if (searchQuery && filteredSymbols.length === 0) {
-            return null
+            return null;
           }
 
           return (
@@ -89,9 +86,9 @@ export default function AssetTree() {
               {isExpanded && (
                 <div>
                   {filteredSymbols.map((symbol) => {
-                    const config = SYMBOLS[symbol]
-                    const priceData = prices.get(symbol)
-                    const isSelected = selectedSymbol === symbol
+                    const config = SYMBOLS[symbol];
+                    const priceData = prices.get(symbol);
+                    const isSelected = selectedSymbol === symbol;
 
                     return (
                       <div
@@ -106,7 +103,9 @@ export default function AssetTree() {
                         <div className="flex items-center justify-between">
                           <div>
                             <div className="font-bold text-sm">{symbol}</div>
-                            <div className="text-xs text-text-secondary truncate">{config.name}</div>
+                            <div className="text-xs text-text-secondary truncate">
+                              {config.name}
+                            </div>
                           </div>
                           {priceData && (
                             <div className="text-right">
@@ -126,23 +125,24 @@ export default function AssetTree() {
                           )}
                         </div>
                       </div>
-                    )
+                    );
                   })}
                 </div>
               )}
             </div>
-          )
+          );
         })}
       </div>
 
       {/* No Results */}
-      {searchQuery && Object.values(SYMBOLS_BY_ASSET_CLASS).every(
-        (symbols) => filterSymbols(symbols).length === 0
-      ) && (
-        <div className="px-4 py-8 text-center text-text-secondary text-sm">
-          No symbols found matching "{searchQuery}"
-        </div>
-      )}
+      {searchQuery &&
+        Object.values(SYMBOLS_BY_ASSET_CLASS).every(
+          (symbols) => filterSymbols(symbols).length === 0
+        ) && (
+          <div className="px-4 py-8 text-center text-text-secondary text-sm">
+            No symbols found matching "{searchQuery}"
+          </div>
+        )}
     </div>
-  )
+  );
 }

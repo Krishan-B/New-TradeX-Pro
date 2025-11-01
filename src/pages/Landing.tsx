@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom'
-import { Button } from '@mantine/core'
-import { APP_NAME, APP_DESCRIPTION, LEGAL_DISCLAIMER } from '../config/constants'
+import { Link } from 'react-router-dom';
+import { Button } from '@mantine/core';
+import { APP_NAME, APP_DESCRIPTION, LEGAL_DISCLAIMER } from '../config/constants';
 
 export default function Landing() {
   return (
@@ -16,9 +16,7 @@ export default function Landing() {
               </Button>
             </Link>
             <Link to="/register">
-              <Button className="bg-brand hover:bg-brand/80">
-                Get Started
-              </Button>
+              <Button className="bg-brand hover:bg-brand/80">Get Started</Button>
             </Link>
           </div>
         </div>
@@ -33,7 +31,8 @@ export default function Landing() {
           {APP_DESCRIPTION}
         </p>
         <p className="text-lg text-text-secondary mb-8 max-w-2xl mx-auto">
-          IC Markets-inspired platform with real-time market data, professional tools, and virtual funds
+          IC Markets-inspired platform with real-time market data, professional tools, and virtual
+          funds
         </p>
 
         <div className="flex flex-col sm:flex-row justify-center gap-4 mb-12">
@@ -79,7 +78,8 @@ export default function Landing() {
         <div className="container mx-auto px-4">
           <h3 className="text-4xl font-bold text-center mb-4">Trade 5 Major Asset Classes</h3>
           <p className="text-center text-text-secondary mb-12 max-w-2xl mx-auto">
-            Experience professional-grade trading across multiple markets with realistic spreads and leverage
+            Experience professional-grade trading across multiple markets with realistic spreads and
+            leverage
           </p>
 
           <div className="grid md:grid-cols-5 gap-6">
@@ -98,9 +98,7 @@ export default function Landing() {
             <div className="bg-bg-primary p-6 rounded-lg border border-border-color text-center">
               <div className="text-4xl mb-3">📈</div>
               <h4 className="text-xl font-bold mb-2">Stocks</h4>
-              <p className="text-sm text-text-secondary mb-3">
-                US equities and tech giants
-              </p>
+              <p className="text-sm text-text-secondary mb-3">US equities and tech giants</p>
               <div className="text-xs text-text-secondary">
                 <div>Leverage: up to 1:20</div>
                 <div>AAPL, TSLA, MSFT, GOOGL</div>
@@ -110,9 +108,7 @@ export default function Landing() {
             <div className="bg-bg-primary p-6 rounded-lg border border-border-color text-center">
               <div className="text-4xl mb-3">📉</div>
               <h4 className="text-xl font-bold mb-2">Indices</h4>
-              <p className="text-sm text-text-secondary mb-3">
-                Global market indices
-              </p>
+              <p className="text-sm text-text-secondary mb-3">Global market indices</p>
               <div className="text-xs text-text-secondary">
                 <div>Leverage: up to 1:100</div>
                 <div>S&P500, NASDAQ100, DAX</div>
@@ -122,9 +118,7 @@ export default function Landing() {
             <div className="bg-bg-primary p-6 rounded-lg border border-border-color text-center">
               <div className="text-4xl mb-3">🥇</div>
               <h4 className="text-xl font-bold mb-2">Commodities</h4>
-              <p className="text-sm text-text-secondary mb-3">
-                Precious metals and energy
-              </p>
+              <p className="text-sm text-text-secondary mb-3">Precious metals and energy</p>
               <div className="text-xs text-text-secondary">
                 <div>Leverage: up to 1:200</div>
                 <div>Gold, Silver, Crude Oil</div>
@@ -134,9 +128,7 @@ export default function Landing() {
             <div className="bg-bg-primary p-6 rounded-lg border border-border-color text-center">
               <div className="text-4xl mb-3">₿</div>
               <h4 className="text-xl font-bold mb-2">Crypto</h4>
-              <p className="text-sm text-text-secondary mb-3">
-                Major cryptocurrencies
-              </p>
+              <p className="text-sm text-text-secondary mb-3">Major cryptocurrencies</p>
               <div className="text-xs text-text-secondary">
                 <div>Leverage: up to 1:10</div>
                 <div>BTC, ETH</div>
@@ -156,73 +148,139 @@ export default function Landing() {
         <div className="grid md:grid-cols-3 gap-8">
           <div className="bg-bg-secondary p-8 rounded-lg border border-border-color">
             <div className="w-12 h-12 bg-brand/20 rounded-lg flex items-center justify-center mb-4">
-              <svg className="w-6 h-6 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              <svg
+                className="w-6 h-6 text-brand"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                />
               </svg>
             </div>
             <h4 className="text-xl font-bold mb-3">Real-Time Market Data</h4>
             <p className="text-text-secondary">
-              Live price feeds via Twelve Data API. Experience actual market conditions with realistic spreads and slippage simulation.
+              Live price feeds via Twelve Data API. Experience actual market conditions with
+              realistic spreads and slippage simulation.
             </p>
           </div>
 
           <div className="bg-bg-secondary p-8 rounded-lg border border-border-color">
             <div className="w-12 h-12 bg-brand/20 rounded-lg flex items-center justify-center mb-4">
-              <svg className="w-6 h-6 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <svg
+                className="w-6 h-6 text-brand"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
               </svg>
             </div>
             <h4 className="text-xl font-bold mb-3">Virtual Funds</h4>
             <p className="text-text-secondary">
-              Start with virtual money approved by admins. Practice risk management, position sizing, and margin calculations without financial risk.
+              Start with virtual money approved by admins. Practice risk management, position
+              sizing, and margin calculations without financial risk.
             </p>
           </div>
 
           <div className="bg-bg-secondary p-8 rounded-lg border border-border-color">
             <div className="w-12 h-12 bg-brand/20 rounded-lg flex items-center justify-center mb-4">
-              <svg className="w-6 h-6 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              <svg
+                className="w-6 h-6 text-brand"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
               </svg>
             </div>
             <h4 className="text-xl font-bold mb-3">TradingView Charts</h4>
             <p className="text-text-secondary">
-              Professional charting with TradingView Lightweight Charts. Multiple timeframes, candlestick patterns, and technical analysis tools.
+              Professional charting with TradingView Lightweight Charts. Multiple timeframes,
+              candlestick patterns, and technical analysis tools.
             </p>
           </div>
 
           <div className="bg-bg-secondary p-8 rounded-lg border border-border-color">
             <div className="w-12 h-12 bg-brand/20 rounded-lg flex items-center justify-center mb-4">
-              <svg className="w-6 h-6 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+              <svg
+                className="w-6 h-6 text-brand"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M13 10V3L4 14h7v7l9-11h-7z"
+                />
               </svg>
             </div>
             <h4 className="text-xl font-bold mb-3">Advanced Order Types</h4>
             <p className="text-text-secondary">
-              Market, limit, and stop orders. Set stop-loss and take-profit levels. Experience realistic order execution with slippage.
+              Market, limit, and stop orders. Set stop-loss and take-profit levels. Experience
+              realistic order execution with slippage.
             </p>
           </div>
 
           <div className="bg-bg-secondary p-8 rounded-lg border border-border-color">
             <div className="w-12 h-12 bg-brand/20 rounded-lg flex items-center justify-center mb-4">
-              <svg className="w-6 h-6 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              <svg
+                className="w-6 h-6 text-brand"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                />
               </svg>
             </div>
             <h4 className="text-xl font-bold mb-3">Risk Management</h4>
             <p className="text-text-secondary">
-              Margin level monitoring, margin calls at 100%, automatic stop-out at 50%. Learn proper risk management before trading real money.
+              Margin level monitoring, margin calls at 100%, automatic stop-out at 50%. Learn proper
+              risk management before trading real money.
             </p>
           </div>
 
           <div className="bg-bg-secondary p-8 rounded-lg border border-border-color">
             <div className="w-12 h-12 bg-brand/20 rounded-lg flex items-center justify-center mb-4">
-              <svg className="w-6 h-6 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+              <svg
+                className="w-6 h-6 text-brand"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"
+                />
               </svg>
             </div>
             <h4 className="text-xl font-bold mb-3">IC Markets Interface</h4>
             <p className="text-text-secondary">
-              Professional 4-panel layout inspired by IC Markets. Asset tree, market watch, trading panel, and portfolio footer for complete market overview.
+              Professional 4-panel layout inspired by IC Markets. Asset tree, market watch, trading
+              panel, and portfolio footer for complete market overview.
             </p>
           </div>
         </div>
@@ -244,7 +302,8 @@ export default function Landing() {
               <div className="flex-1">
                 <h4 className="text-xl font-bold mb-2">Register Your Account</h4>
                 <p className="text-text-secondary">
-                  Complete our 4-step registration: account creation, personal information, trading experience, and KYC document upload (passport/ID + proof of address).
+                  Complete our 4-step registration: account creation, personal information, trading
+                  experience, and KYC document upload (passport/ID + proof of address).
                 </p>
               </div>
             </div>
@@ -256,7 +315,8 @@ export default function Landing() {
               <div className="flex-1">
                 <h4 className="text-xl font-bold mb-2">KYC Verification</h4>
                 <p className="text-text-secondary">
-                  Our admin team reviews your documents within 1-2 business days. You'll receive an email notification once approved with your initial virtual balance.
+                  Our admin team reviews your documents within 1-2 business days. You'll receive an
+                  email notification once approved with your initial virtual balance.
                 </p>
               </div>
             </div>
@@ -268,7 +328,8 @@ export default function Landing() {
               <div className="flex-1">
                 <h4 className="text-xl font-bold mb-2">Start Trading</h4>
                 <p className="text-text-secondary">
-                  Access the full trading platform with your virtual funds. Practice with real market data, test strategies, and learn without financial risk.
+                  Access the full trading platform with your virtual funds. Practice with real
+                  market data, test strategies, and learn without financial risk.
                 </p>
               </div>
             </div>
@@ -311,5 +372,5 @@ export default function Landing() {
         </div>
       </footer>
     </div>
-  )
+  );
 }

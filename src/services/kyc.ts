@@ -1,28 +1,28 @@
-import { supabase } from './supabase'
-import { KYCDocument, UserProfile } from '../types/user'
-import { KYCApprovalRequest, KYCRejectionRequest } from '../types/admin'
+import { supabase } from './supabase';
+import { KYCDocument, UserProfile } from '../types/user';
+import { KYCApprovalRequest, KYCRejectionRequest } from '../types/admin';
 
 /**
  * Fetch all KYC documents for a specific user
  */
 export async function fetchUserKYCDocuments(userId: string): Promise<{
-  documents: KYCDocument[]
-  error: string | null
+  documents: KYCDocument[];
+  error: string | null;
 }> {
   try {
     const { data, error } = await supabase
       .from('kyc_documents')
       .select('*')
       .eq('user_id', userId)
-      .order('uploaded_at', { ascending: false })
+      .order('uploaded_at', { ascending: false });
 
     if (error) {
-      return { documents: [], error: error.message }
+      return { documents: [], error: error.message };
     }
 
-    return { documents: data as KYCDocument[], error: null }
+    return { documents: data as KYCDocument[], error: null };
   } catch (err: any) {
-    return { documents: [], error: err.message || 'Failed to fetch KYC documents' }
+    return { documents: [], error: err.message || 'Failed to fetch KYC documents' };
   }
 }
 
@@ -30,21 +30,21 @@ export async function fetchUserKYCDocuments(userId: string): Promise<{
  * Get signed URL for viewing a KYC document
  */
 export async function getKYCDocumentURL(filePath: string): Promise<{
-  url: string | null
-  error: string | null
+  url: string | null;
+  error: string | null;
 }> {
   try {
     const { data, error } = await supabase.storage
       .from('kyc-documents')
-      .createSignedUrl(filePath, 3600) // 1 hour expiry
+      .createSignedUrl(filePath, 3600); // 1 hour expiry
 
     if (error) {
-      return { url: null, error: error.message }
+      return { url: null, error: error.message };
     }
 
-    return { url: data.signedUrl, error: null }
+    return { url: data.signedUrl, error: null };
   } catch (err: any) {
-    return { url: null, error: err.message || 'Failed to generate signed URL' }
+    return { url: null, error: err.message || 'Failed to generate signed URL' };
   }
 }
 
@@ -52,21 +52,19 @@ export async function getKYCDocumentURL(filePath: string): Promise<{
  * Download KYC document
  */
 export async function downloadKYCDocument(filePath: string): Promise<{
-  data: Blob | null
-  error: string | null
+  data: Blob | null;
+  error: string | null;
 }> {
   try {
-    const { data, error } = await supabase.storage
-      .from('kyc-documents')
-      .download(filePath)
+    const { data, error } = await supabase.storage.from('kyc-documents').download(filePath);
 
     if (error) {
-      return { data: null, error: error.message }
+      return { data: null, error: error.message };
     }
 
-    return { data, error: null }
+    return { data, error: null };
   } catch (err: any) {
-    return { data: null, error: err.message || 'Failed to download document' }
+    return { data: null, error: err.message || 'Failed to download document' };
   }
 }
 
@@ -74,23 +72,23 @@ export async function downloadKYCDocument(filePath: string): Promise<{
  * Fetch all users with pending KYC status
  */
 export async function fetchPendingKYC(): Promise<{
-  users: UserProfile[]
-  error: string | null
+  users: UserProfile[];
+  error: string | null;
 }> {
   try {
     const { data, error } = await supabase
       .from('users')
       .select('*')
       .eq('kyc_status', 'pending')
-      .order('kyc_submitted_at', { ascending: true })
+      .order('kyc_submitted_at', { ascending: true });
 
     if (error) {
-      return { users: [], error: error.message }
+      return { users: [], error: error.message };
     }
 
-    return { users: data as UserProfile[], error: null }
+    return { users: data as UserProfile[], error: null };
   } catch (err: any) {
-    return { users: [], error: err.message || 'Failed to fetch pending KYC' }
+    return { users: [], error: err.message || 'Failed to fetch pending KYC' };
   }
 }
 
@@ -101,10 +99,10 @@ export async function fetchPendingKYC(): Promise<{
  * - Creates transaction record
  */
 export async function approveKYC(request: KYCApprovalRequest): Promise<{
-  success: boolean
-  error: string | null
+  success: boolean;
+  error: string | null;
 }> {
-  const { userId, initialBalance, reviewedBy } = request
+  const { userId, initialBalance, reviewedBy } = request;
 
   try {
     // Update user KYC status
@@ -115,10 +113,10 @@ export async function approveKYC(request: KYCApprovalRequest): Promise<{
         kyc_reviewed_at: new Date().toISOString(),
         kyc_reviewed_by: reviewedBy,
       })
-      .eq('id', userId)
+      .eq('id', userId);
 
     if (userError) {
-      return { success: false, error: userError.message }
+      return { success: false, error: userError.message };
     }
 
     // Get current wallet
@@ -126,13 +124,13 @@ export async function approveKYC(request: KYCApprovalRequest): Promise<{
       .from('wallets')
       .select('*')
       .eq('user_id', userId)
-      .single()
+      .single();
 
     if (walletFetchError) {
-      return { success: false, error: 'Wallet not found' }
+      return { success: false, error: 'Wallet not found' };
     }
 
-    const balanceBefore = wallet.balance
+    const balanceBefore = wallet.balance;
 
     // Update wallet balance
     const { error: walletError } = await supabase
@@ -142,16 +140,13 @@ export async function approveKYC(request: KYCApprovalRequest): Promise<{
         equity: initialBalance,
         margin_free: initialBalance,
       })
-      .eq('user_id', userId)
+      .eq('user_id', userId);
 
     if (walletError) {
       // Rollback KYC approval
-      await supabase
-        .from('users')
-        .update({ kyc_status: 'pending' })
-        .eq('id', userId)
+      await supabase.from('users').update({ kyc_status: 'pending' }).eq('id', userId);
 
-      return { success: false, error: walletError.message }
+      return { success: false, error: walletError.message };
     }
 
     // Create transaction record
@@ -163,16 +158,16 @@ export async function approveKYC(request: KYCApprovalRequest): Promise<{
       balance_after: initialBalance,
       admin_note: 'Initial balance upon KYC approval',
       created_by: reviewedBy,
-    })
+    });
 
     if (transactionError) {
-      console.error('Failed to create transaction record:', transactionError)
+      console.error('Failed to create transaction record:', transactionError);
       // Don't rollback for transaction logging failure
     }
 
-    return { success: true, error: null }
+    return { success: true, error: null };
   } catch (err: any) {
-    return { success: false, error: err.message || 'Failed to approve KYC' }
+    return { success: false, error: err.message || 'Failed to approve KYC' };
   }
 }
 
@@ -182,10 +177,10 @@ export async function approveKYC(request: KYCApprovalRequest): Promise<{
  * - Stores rejection reason
  */
 export async function rejectKYC(request: KYCRejectionRequest): Promise<{
-  success: boolean
-  error: string | null
+  success: boolean;
+  error: string | null;
 }> {
-  const { userId, rejectionReason, reviewedBy } = request
+  const { userId, rejectionReason, reviewedBy } = request;
 
   try {
     const { error } = await supabase
@@ -196,15 +191,15 @@ export async function rejectKYC(request: KYCRejectionRequest): Promise<{
         kyc_reviewed_by: reviewedBy,
         kyc_rejection_reason: rejectionReason,
       })
-      .eq('id', userId)
+      .eq('id', userId);
 
     if (error) {
-      return { success: false, error: error.message }
+      return { success: false, error: error.message };
     }
 
-    return { success: true, error: null }
+    return { success: true, error: null };
   } catch (err: any) {
-    return { success: false, error: err.message || 'Failed to reject KYC' }
+    return { success: false, error: err.message || 'Failed to reject KYC' };
   }
 }
 
@@ -212,29 +207,29 @@ export async function rejectKYC(request: KYCRejectionRequest): Promise<{
  * Get KYC statistics
  */
 export async function getKYCStats(): Promise<{
-  pending: number
-  approved: number
-  rejected: number
-  error: string | null
+  pending: number;
+  approved: number;
+  rejected: number;
+  error: string | null;
 }> {
   try {
     const { count: pendingCount, error: pendingError } = await supabase
       .from('users')
       .select('*', { count: 'exact', head: true })
-      .eq('kyc_status', 'pending')
+      .eq('kyc_status', 'pending');
 
     const { count: approvedCount, error: approvedError } = await supabase
       .from('users')
       .select('*', { count: 'exact', head: true })
-      .eq('kyc_status', 'approved')
+      .eq('kyc_status', 'approved');
 
     const { count: rejectedCount, error: rejectedError } = await supabase
       .from('users')
       .select('*', { count: 'exact', head: true })
-      .eq('kyc_status', 'rejected')
+      .eq('kyc_status', 'rejected');
 
     if (pendingError || approvedError || rejectedError) {
-      return { pending: 0, approved: 0, rejected: 0, error: 'Failed to fetch stats' }
+      return { pending: 0, approved: 0, rejected: 0, error: 'Failed to fetch stats' };
     }
 
     return {
@@ -242,8 +237,8 @@ export async function getKYCStats(): Promise<{
       approved: approvedCount || 0,
       rejected: rejectedCount || 0,
       error: null,
-    }
+    };
   } catch (err: any) {
-    return { pending: 0, approved: 0, rejected: 0, error: err.message }
+    return { pending: 0, approved: 0, rejected: 0, error: err.message };
   }
 }

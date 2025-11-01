@@ -1,42 +1,57 @@
-import { useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
-import { TextInput, PasswordInput, Button, Checkbox, Select, FileInput, Radio, Alert, Stepper } from '@mantine/core'
-import { supabase } from '../services/supabase'
-import { validateEmail, validatePassword, validateDateOfBirth, validateKYCFile } from '../utils/validation'
+import { useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import {
+  TextInput,
+  PasswordInput,
+  Button,
+  Checkbox,
+  Select,
+  FileInput,
+  Radio,
+  Alert,
+  Stepper,
+} from '@mantine/core';
+import { supabase } from '../services/supabase';
+import {
+  validateEmail,
+  validatePassword,
+  validateDateOfBirth,
+  validateKYCFile,
+} from '../utils/validation';
 
 interface RegistrationData {
   // Step 1
-  email: string
-  password: string
-  confirmPassword: string
-  agreedToTerms: boolean
+  email: string;
+  password: string;
+  confirmPassword: string;
+  agreedToTerms: boolean;
 
   // Step 2
-  fullName: string
-  phone: string
-  dateOfBirth: string
-  country: string
-  addressLine1: string
-  addressLine2: string
-  city: string
-  postalCode: string
+  fullName: string;
+  phone: string;
+  dateOfBirth: string;
+  country: string;
+  addressLine1: string;
+  addressLine2: string;
+  city: string;
+  postalCode: string;
 
   // Step 3
-  tradingExperience: string
-  employmentStatus: string
-  annualIncome: string
-  netWorth: string
+  tradingExperience: string;
+  employmentStatus: string;
+  annualIncome: string;
+  netWorth: string;
 
   // Step 4
-  proofOfIdentity: File | null
-  proofOfAddress: File | null
+  proofOfIdentity: File | null;
+  proofOfAddress: File | null;
 }
 
 export default function Register() {
-  const navigate = useNavigate()
-  const [currentStep, setCurrentStep] = useState(0)
-  const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const navigate = useNavigate();
+  const [currentStep, setCurrentStep] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState<RegistrationData>({
     email: '',
@@ -57,57 +72,57 @@ export default function Register() {
     netWorth: '',
     proofOfIdentity: null,
     proofOfAddress: null,
-  })
+  });
 
   const updateField = (field: keyof RegistrationData, value: any) => {
-    setFormData((prev) => ({ ...prev, [field]: value }))
-    setError(null)
-  }
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    setError(null);
+  };
 
   // Step 1: Account Creation
   const validateStep1 = (): boolean => {
-    const emailValidation = validateEmail(formData.email)
+    const emailValidation = validateEmail(formData.email);
     if (!emailValidation.isValid) {
-      setError(emailValidation.error!)
-      return false
+      setError(emailValidation.error!);
+      return false;
     }
 
-    const passwordValidation = validatePassword(formData.password)
+    const passwordValidation = validatePassword(formData.password);
     if (!passwordValidation.isValid) {
-      setError(passwordValidation.error!)
-      return false
+      setError(passwordValidation.error!);
+      return false;
     }
 
     if (formData.password !== formData.confirmPassword) {
-      setError('Passwords do not match')
-      return false
+      setError('Passwords do not match');
+      return false;
     }
 
     if (!formData.agreedToTerms) {
-      setError('You must agree to the Terms of Service and Privacy Policy')
-      return false
+      setError('You must agree to the Terms of Service and Privacy Policy');
+      return false;
     }
 
-    return true
-  }
+    return true;
+  };
 
   const handleStep1Next = async () => {
-    if (!validateStep1()) return
+    if (!validateStep1()) return;
 
-    setIsLoading(true)
-    setError(null)
+    setIsLoading(true);
+    setError(null);
 
     try {
       // Check if email already exists
       const { data: existingUser } = await supabase.auth.signInWithPassword({
         email: formData.email,
         password: 'dummy-check', // Will fail if user exists
-      })
+      });
 
       if (existingUser) {
-        setError('This email is already registered. Please login or use a different email.')
-        setIsLoading(false)
-        return
+        setError('This email is already registered. Please login or use a different email.');
+        setIsLoading(false);
+        return;
       }
     } catch (err: any) {
       // Email doesn't exist (expected), continue
@@ -118,180 +133,180 @@ export default function Register() {
       const { data, error: signUpError } = await supabase.auth.signUp({
         email: formData.email,
         password: formData.password,
-      })
+      });
 
       if (signUpError) {
         if (signUpError.message.includes('already registered')) {
-          setError('This email is already registered. Please login or use a different email.')
+          setError('This email is already registered. Please login or use a different email.');
         } else {
-          setError(signUpError.message)
+          setError(signUpError.message);
         }
-        setIsLoading(false)
-        return
+        setIsLoading(false);
+        return;
       }
 
       if (!data.user) {
-        setError('Account creation failed. Please try again.')
-        setIsLoading(false)
-        return
+        setError('Account creation failed. Please try again.');
+        setIsLoading(false);
+        return;
       }
 
       // Store user ID temporarily
-      sessionStorage.setItem('registration_user_id', data.user.id)
+      sessionStorage.setItem('registration_user_id', data.user.id);
 
       // Move to next step
-      setCurrentStep(1)
+      setCurrentStep(1);
     } catch (err: any) {
-      setError(err.message || 'Registration failed. Please try again.')
+      setError(err.message || 'Registration failed. Please try again.');
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
-  }
+  };
 
   // Step 2: Personal Information
   const validateStep2 = (): boolean => {
     if (!formData.fullName || formData.fullName.length < 2) {
-      setError('Full name must be at least 2 characters')
-      return false
+      setError('Full name must be at least 2 characters');
+      return false;
     }
 
     if (!formData.phone || formData.phone.length < 10) {
-      setError('Please enter a valid phone number')
-      return false
+      setError('Please enter a valid phone number');
+      return false;
     }
 
     if (!formData.dateOfBirth) {
-      setError('Date of birth is required')
-      return false
+      setError('Date of birth is required');
+      return false;
     }
 
-    const ageValidation = validateDateOfBirth(formData.dateOfBirth)
+    const ageValidation = validateDateOfBirth(formData.dateOfBirth);
     if (!ageValidation.isValid) {
-      setError(ageValidation.error!)
-      return false
+      setError(ageValidation.error!);
+      return false;
     }
 
     if (!formData.country) {
-      setError('Country is required')
-      return false
+      setError('Country is required');
+      return false;
     }
 
     if (!formData.addressLine1) {
-      setError('Address is required')
-      return false
+      setError('Address is required');
+      return false;
     }
 
     if (!formData.city) {
-      setError('City is required')
-      return false
+      setError('City is required');
+      return false;
     }
 
     if (!formData.postalCode) {
-      setError('Postal code is required')
-      return false
+      setError('Postal code is required');
+      return false;
     }
 
-    return true
-  }
+    return true;
+  };
 
   const handleStep2Next = () => {
-    if (!validateStep2()) return
-    setCurrentStep(2)
-  }
+    if (!validateStep2()) return;
+    setCurrentStep(2);
+  };
 
   // Step 3: Trading Experience
   const validateStep3 = (): boolean => {
     if (!formData.tradingExperience) {
-      setError('Please select your trading experience level')
-      return false
+      setError('Please select your trading experience level');
+      return false;
     }
 
     if (!formData.employmentStatus) {
-      setError('Please select your employment status')
-      return false
+      setError('Please select your employment status');
+      return false;
     }
 
     if (!formData.annualIncome) {
-      setError('Please select your annual income range')
-      return false
+      setError('Please select your annual income range');
+      return false;
     }
 
     if (!formData.netWorth) {
-      setError('Please select your net worth range')
-      return false
+      setError('Please select your net worth range');
+      return false;
     }
 
-    return true
-  }
+    return true;
+  };
 
   const handleStep3Next = () => {
-    if (!validateStep3()) return
-    setCurrentStep(3)
-  }
+    if (!validateStep3()) return;
+    setCurrentStep(3);
+  };
 
   // Step 4: KYC Document Upload
   const validateStep4 = (): boolean => {
     if (!formData.proofOfIdentity) {
-      setError('Proof of Identity is required')
-      return false
+      setError('Proof of Identity is required');
+      return false;
     }
 
-    const poiValidation = validateKYCFile(formData.proofOfIdentity)
+    const poiValidation = validateKYCFile(formData.proofOfIdentity);
     if (!poiValidation.isValid) {
-      setError(`Proof of Identity: ${poiValidation.error}`)
-      return false
+      setError(`Proof of Identity: ${poiValidation.error}`);
+      return false;
     }
 
     if (!formData.proofOfAddress) {
-      setError('Proof of Address is required')
-      return false
+      setError('Proof of Address is required');
+      return false;
     }
 
-    const poaValidation = validateKYCFile(formData.proofOfAddress)
+    const poaValidation = validateKYCFile(formData.proofOfAddress);
     if (!poaValidation.isValid) {
-      setError(`Proof of Address: ${poaValidation.error}`)
-      return false
+      setError(`Proof of Address: ${poaValidation.error}`);
+      return false;
     }
 
-    return true
-  }
+    return true;
+  };
 
   const handleFinalSubmit = async () => {
-    if (!validateStep4()) return
+    if (!validateStep4()) return;
 
-    setIsLoading(true)
-    setError(null)
+    setIsLoading(true);
+    setError(null);
 
     try {
-      const userId = sessionStorage.getItem('registration_user_id')
+      const userId = sessionStorage.getItem('registration_user_id');
       if (!userId) {
-        setError('Session expired. Please start registration again.')
-        setIsLoading(false)
-        return
+        setError('Session expired. Please start registration again.');
+        setIsLoading(false);
+        return;
       }
 
       // Upload POI to Supabase Storage
-      const poiFileName = `${userId}_poi_${Date.now()}_${formData.proofOfIdentity!.name}`
+      const poiFileName = `${userId}_poi_${Date.now()}_${formData.proofOfIdentity!.name}`;
       const { error: poiUploadError } = await supabase.storage
         .from('kyc-documents')
-        .upload(`${userId}/proof_of_identity/${poiFileName}`, formData.proofOfIdentity!)
+        .upload(`${userId}/proof_of_identity/${poiFileName}`, formData.proofOfIdentity!);
 
       if (poiUploadError) {
-        setError('Failed to upload Proof of Identity. Please try again.')
-        setIsLoading(false)
-        return
+        setError('Failed to upload Proof of Identity. Please try again.');
+        setIsLoading(false);
+        return;
       }
 
       // Upload POA to Supabase Storage
-      const poaFileName = `${userId}_poa_${Date.now()}_${formData.proofOfAddress!.name}`
+      const poaFileName = `${userId}_poa_${Date.now()}_${formData.proofOfAddress!.name}`;
       const { error: poaUploadError } = await supabase.storage
         .from('kyc-documents')
-        .upload(`${userId}/proof_of_address/${poaFileName}`, formData.proofOfAddress!)
+        .upload(`${userId}/proof_of_address/${poaFileName}`, formData.proofOfAddress!);
 
       if (poaUploadError) {
-        setError('Failed to upload Proof of Address. Please try again.')
-        setIsLoading(false)
-        return
+        setError('Failed to upload Proof of Address. Please try again.');
+        setIsLoading(false);
+        return;
       }
 
       // Create KYC documents records
@@ -302,12 +317,12 @@ export default function Register() {
         file_path: `${userId}/proof_of_identity/${poiFileName}`,
         file_size: formData.proofOfIdentity!.size,
         mime_type: formData.proofOfIdentity!.type,
-      })
+      });
 
       if (poiRecordError) {
-        setError('Failed to save document record. Please contact support.')
-        setIsLoading(false)
-        return
+        setError('Failed to save document record. Please contact support.');
+        setIsLoading(false);
+        return;
       }
 
       const { error: poaRecordError } = await supabase.from('kyc_documents').insert({
@@ -317,12 +332,12 @@ export default function Register() {
         file_path: `${userId}/proof_of_address/${poaFileName}`,
         file_size: formData.proofOfAddress!.size,
         mime_type: formData.proofOfAddress!.type,
-      })
+      });
 
       if (poaRecordError) {
-        setError('Failed to save document record. Please contact support.')
-        setIsLoading(false)
-        return
+        setError('Failed to save document record. Please contact support.');
+        setIsLoading(false);
+        return;
       }
 
       // Insert user profile
@@ -344,12 +359,12 @@ export default function Register() {
         kyc_status: 'pending',
         kyc_submitted_at: new Date().toISOString(),
         account_status: 'active',
-      })
+      });
 
       if (profileError) {
-        setError('Failed to save profile. Please contact support.')
-        setIsLoading(false)
-        return
+        setError('Failed to save profile. Please contact support.');
+        setIsLoading(false);
+        return;
       }
 
       // Create wallet with zero balance
@@ -361,36 +376,53 @@ export default function Register() {
         margin_free: 0,
         margin_level: null,
         currency: 'USD',
-      })
+      });
 
       if (walletError) {
-        setError('Failed to create wallet. Please contact support.')
-        setIsLoading(false)
-        return
+        setError('Failed to create wallet. Please contact support.');
+        setIsLoading(false);
+        return;
       }
 
       // Clear session storage
-      sessionStorage.removeItem('registration_user_id')
+      sessionStorage.removeItem('registration_user_id');
 
       // Redirect to success page
-      navigate('/kyc-submitted')
+      navigate('/kyc-submitted');
     } catch (err: any) {
-      setError(err.message || 'Registration failed. Please try again.')
-      setIsLoading(false)
+      setError(err.message || 'Registration failed. Please try again.');
+      setIsLoading(false);
     }
-  }
+  };
 
   const handleBack = () => {
-    setCurrentStep((prev) => Math.max(0, prev - 1))
-    setError(null)
-  }
+    setCurrentStep((prev) => Math.max(0, prev - 1));
+    setError(null);
+  };
 
   const countries = [
-    'United States', 'United Kingdom', 'Canada', 'Australia', 'Germany',
-    'France', 'Italy', 'Spain', 'Netherlands', 'Belgium', 'Switzerland',
-    'Japan', 'South Korea', 'Singapore', 'Hong Kong', 'United Arab Emirates',
-    'India', 'Brazil', 'Mexico', 'Argentina', 'Other'
-  ]
+    'United States',
+    'United Kingdom',
+    'Canada',
+    'Australia',
+    'Germany',
+    'France',
+    'Italy',
+    'Spain',
+    'Netherlands',
+    'Belgium',
+    'Switzerland',
+    'Japan',
+    'South Korea',
+    'Singapore',
+    'Hong Kong',
+    'United Arab Emirates',
+    'India',
+    'Brazil',
+    'Mexico',
+    'Argentina',
+    'Other',
+  ];
 
   return (
     <div className="min-h-screen bg-bg-primary text-text-primary flex items-center justify-center p-4">
@@ -649,7 +681,9 @@ export default function Register() {
         {/* Step 3: Trading Experience & Financial Info */}
         {currentStep === 2 && (
           <div>
-            <h2 className="text-xl font-bold mb-6">Step 3: Trading Experience & Financial Information</h2>
+            <h2 className="text-xl font-bold mb-6">
+              Step 3: Trading Experience & Financial Information
+            </h2>
 
             <div className="mb-6">
               <label className="block text-sm font-medium text-text-secondary mb-3">
@@ -702,12 +736,7 @@ export default function Register() {
               label="Annual Income"
               value={formData.annualIncome}
               onChange={(value) => updateField('annualIncome', value)}
-              data={[
-                '<25k',
-                '25k-50k',
-                '50k-100k',
-                '100k+',
-              ]}
+              data={['<25k', '25k-50k', '50k-100k', '100k+']}
               placeholder="Select annual income range"
               required
               className="mb-4"
@@ -721,12 +750,7 @@ export default function Register() {
               label="Net Worth"
               value={formData.netWorth}
               onChange={(value) => updateField('netWorth', value)}
-              data={[
-                '<50k',
-                '50k-250k',
-                '250k-1M',
-                '1M+',
-              ]}
+              data={['<50k', '50k-250k', '250k-1M', '1M+']}
               placeholder="Select net worth range"
               required
               className="mb-6"
@@ -856,5 +880,5 @@ export default function Register() {
         )}
       </div>
     </div>
-  )
+  );
 }

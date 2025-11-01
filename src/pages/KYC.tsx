@@ -6,5 +6,5 @@ export default function KYC() {
         <p className="text-text-secondary">Your account is under review.</p>
       </div>
     </div>
-  )
+  );
 }

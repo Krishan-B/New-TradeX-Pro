@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
-import { Button } from '@mantine/core'
+import { Link } from 'react-router-dom';
+import { Button } from '@mantine/core';
 
 export default function KYCSubmitted() {
   return (
@@ -31,9 +31,7 @@ export default function KYCSubmitted() {
         </h1>
 
         {/* Message */}
-        <p className="text-lg text-text-primary mb-2">
-          Thank you for registering with TradeX Pro.
-        </p>
+        <p className="text-lg text-text-primary mb-2">Thank you for registering with TradeX Pro.</p>
 
         <p className="text-text-secondary mb-8">
           Your KYC documents are under review. This typically takes 1-2 business days.
@@ -47,9 +45,7 @@ export default function KYCSubmitted() {
               <span className="flex-shrink-0 w-8 h-8 bg-brand/20 text-brand rounded-full flex items-center justify-center font-bold mr-3">
                 1
               </span>
-              <span className="pt-1">
-                We'll verify your identity documents
-              </span>
+              <span className="pt-1">We'll verify your identity documents</span>
             </li>
             <li className="flex items-start">
               <span className="flex-shrink-0 w-8 h-8 bg-brand/20 text-brand rounded-full flex items-center justify-center font-bold mr-3">
@@ -63,9 +59,7 @@ export default function KYCSubmitted() {
               <span className="flex-shrink-0 w-8 h-8 bg-brand/20 text-brand rounded-full flex items-center justify-center font-bold mr-3">
                 3
               </span>
-              <span className="pt-1">
-                You can then access the full trading platform
-              </span>
+              <span className="pt-1">You can then access the full trading platform</span>
             </li>
           </ol>
         </div>
@@ -77,10 +71,7 @@ export default function KYCSubmitted() {
 
         {/* Action Button */}
         <Link to="/dashboard">
-          <Button
-            fullWidth
-            className="bg-brand hover:bg-brand/80 h-12 text-base font-bold"
-          >
+          <Button fullWidth className="bg-brand hover:bg-brand/80 h-12 text-base font-bold">
             Go to Dashboard
           </Button>
         </Link>
@@ -90,5 +81,5 @@ export default function KYCSubmitted() {
         </p>
       </div>
     </div>
-  )
+  );
 }

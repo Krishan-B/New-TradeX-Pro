@@ -1,12 +1,17 @@
-import { useState } from 'react'
-import { Select, NumberInput, Button } from '@mantine/core'
-import { useTradingStore } from '../../store/tradingStore'
-import { usePortfolioStore } from '../../store/portfolioStore'
-import { useMarketDataStore } from '../../store/marketDataStore'
-import { SYMBOLS } from '../../config/assets'
-import { calculateMarginRequired, calculatePotentialRisk, calculateRiskRewardRatio, hasSufficientMargin } from '../../utils/calculations'
-import { formatCurrency, formatLeverage } from '../../utils/formatting'
-import { validateVolume } from '../../utils/validation'
+import { useState } from 'react';
+import { Select, NumberInput, Button } from '@mantine/core';
+import { useTradingStore } from '../../store/tradingStore';
+import { usePortfolioStore } from '../../store/portfolioStore';
+import { useMarketDataStore } from '../../store/marketDataStore';
+import { SYMBOLS } from '../../config/assets';
+import {
+  calculateMarginRequired,
+  calculatePotentialRisk,
+  calculateRiskRewardRatio,
+  hasSufficientMargin,
+} from '../../utils/calculations';
+import { formatCurrency, formatLeverage } from '../../utils/formatting';
+import { validateVolume } from '../../utils/validation';
 
 export default function TradingPanel() {
   const {
@@ -23,69 +28,81 @@ export default function TradingPanel() {
     setStopLoss,
     setTakeProfit,
     executeOrder,
-  } = useTradingStore()
+  } = useTradingStore();
 
-  const { marginFree } = usePortfolioStore()
-  const { getPrice } = useMarketDataStore()
+  const { marginFree } = usePortfolioStore();
+  const { getPrice } = useMarketDataStore();
 
-  const [price, setPrice] = useState<number | undefined>(undefined)
+  const [price, setPrice] = useState<number | undefined>(undefined);
 
   // Get current market price for selected symbol
-  const currentPrice = selectedSymbol ? getPrice(selectedSymbol) : undefined
-  const symbolConfig = selectedSymbol ? SYMBOLS[selectedSymbol] : null
+  const currentPrice = selectedSymbol ? getPrice(selectedSymbol) : undefined;
+  const symbolConfig = selectedSymbol ? SYMBOLS[selectedSymbol] : null;
 
   // Calculate margin required
-  const marginRequired = selectedSymbol && currentPrice
-    ? calculateMarginRequired(selectedSymbol, volume, currentPrice.bid, leverage)
-    : 0
+  const marginRequired =
+    selectedSymbol && currentPrice
+      ? calculateMarginRequired(selectedSymbol, volume, currentPrice.bid, leverage)
+      : 0;
 
-  const canTrade = hasSufficientMargin(marginRequired, marginFree)
+  const canTrade = hasSufficientMargin(marginRequired, marginFree);
 
   // Calculate potential risk and reward
-  const potentialRisk = selectedSymbol && currentPrice && stopLoss
-    ? calculatePotentialRisk('buy', volume, currentPrice.bid, stopLoss, selectedSymbol)
-    : 0
+  const potentialRisk =
+    selectedSymbol && currentPrice && stopLoss
+      ? calculatePotentialRisk('buy', volume, currentPrice.bid, stopLoss, selectedSymbol)
+      : 0;
 
-  const riskRewardRatio = selectedSymbol && currentPrice
-    ? calculateRiskRewardRatio('buy', volume, currentPrice.bid, stopLoss || undefined, takeProfit || undefined, selectedSymbol)
-    : null
+  const riskRewardRatio =
+    selectedSymbol && currentPrice
+      ? calculateRiskRewardRatio(
+          'buy',
+          volume,
+          currentPrice.bid,
+          stopLoss || undefined,
+          takeProfit || undefined,
+          selectedSymbol
+        )
+      : null;
 
   // Validation
   const volumeValidation = symbolConfig
     ? validateVolume(volume, symbolConfig.minVolume, symbolConfig.maxVolume)
-    : { isValid: true }
+    : { isValid: true };
 
   const handleBuy = async () => {
-    if (!selectedSymbol || isOrderExecuting) return
+    if (!selectedSymbol || isOrderExecuting) return;
 
-    const { error } = await executeOrder('buy', orderType !== 'market' ? price : undefined)
+    const { error } = await executeOrder('buy', orderType !== 'market' ? price : undefined);
 
     if (error) {
-      alert(`Order failed: ${error}`)
+      alert(`Order failed: ${error}`);
     } else {
-      alert('Order placed successfully!')
+      alert('Order placed successfully!');
     }
-  }
+  };
 
   const handleSell = async () => {
-    if (!selectedSymbol || isOrderExecuting) return
+    if (!selectedSymbol || isOrderExecuting) return;
 
-    const { error } = await executeOrder('sell', orderType !== 'market' ? price : undefined)
+    const { error } = await executeOrder('sell', orderType !== 'market' ? price : undefined);
 
     if (error) {
-      alert(`Order failed: ${error}`)
+      alert(`Order failed: ${error}`);
     } else {
-      alert('Order placed successfully!')
+      alert('Order placed successfully!');
     }
-  }
+  };
 
   if (!selectedSymbol) {
     return (
       <div className="h-full bg-bg-primary border-l border-border-color p-4">
         <h2 className="text-lg font-bold mb-4">Trading Panel</h2>
-        <p className="text-text-secondary text-sm">Select a symbol from the asset tree to start trading</p>
+        <p className="text-text-secondary text-sm">
+          Select a symbol from the asset tree to start trading
+        </p>
       </div>
-    )
+    );
   }
 
   return (
@@ -176,7 +193,7 @@ export default function TradingPanel() {
           onChange={(value) => setLeverage(parseInt(value!))}
           data={
             symbolConfig
-              ? symbolConfig.leverageOptions.map((lev) => ({
+              ? symbolConfig.leverageOptions.map((lev: number) => ({
                   value: lev.toString(),
                   label: formatLeverage(lev),
                 }))
@@ -191,7 +208,7 @@ export default function TradingPanel() {
         <label className="text-xs text-text-secondary mb-1 block">Stop Loss (optional)</label>
         <NumberInput
           value={stopLoss || ''}
-          onChange={(value) => setStopLoss(value as number || null)}
+          onChange={(value) => setStopLoss((value as number) || null)}
           decimalScale={5}
           placeholder="Enter stop loss"
           className="w-full"
@@ -203,7 +220,7 @@ export default function TradingPanel() {
         <label className="text-xs text-text-secondary mb-1 block">Take Profit (optional)</label>
         <NumberInput
           value={takeProfit || ''}
-          onChange={(value) => setTakeProfit(value as number || null)}
+          onChange={(value) => setTakeProfit((value as number) || null)}
           decimalScale={5}
           placeholder="Enter take profit"
           className="w-full"
@@ -267,5 +284,5 @@ export default function TradingPanel() {
         </div>
       )}
     </div>
-  )
+  );
 }

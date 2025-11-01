@@ -1,9 +1,9 @@
-import AssetTree from '../components/trading/AssetTree'
-import MarketWatch from '../components/trading/MarketWatch'
-import TradingChart from '../components/charts/TradingChart'
-import TradingPanel from '../components/trading/TradingPanel'
-import PortfolioFooter from '../components/trading/PortfolioFooter'
-import { PANEL_DIMENSIONS } from '../config/constants'
+import AssetTree from '../components/trading/AssetTree';
+import MarketWatch from '../components/trading/MarketWatch';
+import TradingChart from '../components/charts/TradingChart';
+import TradingPanel from '../components/trading/TradingPanel';
+import PortfolioFooter from '../components/trading/PortfolioFooter';
+import { PANEL_DIMENSIONS } from '../config/constants';
 
 export default function Dashboard() {
   return (
@@ -52,5 +52,5 @@ export default function Dashboard() {
         <PortfolioFooter />
       </div>
     </div>
-  )
+  );
 }

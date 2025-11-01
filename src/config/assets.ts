@@ -1,6 +1,6 @@
-import { Symbol, AssetClass } from '../types/trading'
+import { AssetClass } from '../types/trading';
 
-export const SYMBOLS: Record<string, Symbol> = {
+export const SYMBOLS: Record<string, any> = {
   // FOREX - Major Pairs
   EURUSD: {
     symbol: 'EURUSD',
@@ -264,7 +264,7 @@ export const SYMBOLS: Record<string, Symbol> = {
     tradingHours: '24/7',
     spreadPercent: 0.001,
   },
-}
+};
 
 // Group symbols by asset class for UI navigation
 export const SYMBOLS_BY_ASSET_CLASS: Record<AssetClass, string[]> = {
@@ -273,7 +273,7 @@ export const SYMBOLS_BY_ASSET_CLASS: Record<AssetClass, string[]> = {
   indices: ['SPX', 'NASDAQ', 'DAX'],
   commodities: ['XAUUSD', 'XAGUSD', 'USOIL'],
   crypto: ['BTCUSD', 'ETHUSD'],
-}
+};
 
 // Default watchlist symbols (most popular)
 export const DEFAULT_WATCHLIST = [
@@ -287,16 +287,13 @@ export const DEFAULT_WATCHLIST = [
   'SPX',
   'XAUUSD',
   'USOIL',
-]
+];
 
 // Asset class display names and icons
-export const ASSET_CLASS_CONFIG: Record<
-  AssetClass,
-  { name: string; icon: string }
-> = {
+export const ASSET_CLASS_CONFIG: Record<AssetClass, { name: string; icon: string }> = {
   forex: { name: 'Forex', icon: '📊' },
   stocks: { name: 'Stocks', icon: '📈' },
   indices: { name: 'Indices', icon: '📉' },
   commodities: { name: 'Commodities', icon: '🥇' },
   crypto: { name: 'Crypto', icon: '₿' },
-}
+};

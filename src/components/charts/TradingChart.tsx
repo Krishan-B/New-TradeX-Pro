@@ -1,18 +1,18 @@
-import { useEffect, useRef } from 'react'
-import { createChart, IChartApi, ISeriesApi } from 'lightweight-charts'
-import { useTradingStore } from '../../store/tradingStore'
-import { useMarketDataStore } from '../../store/marketDataStore'
+import { useEffect, useRef } from 'react';
+import { createChart, IChartApi, ISeriesApi } from 'lightweight-charts';
+import { useTradingStore } from '../../store/tradingStore';
+import { useMarketDataStore } from '../../store/marketDataStore';
 
 export default function TradingChart() {
-  const chartContainerRef = useRef<HTMLDivElement>(null)
-  const chartRef = useRef<IChartApi | null>(null)
-  const seriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null)
+  const chartContainerRef = useRef<HTMLDivElement>(null);
+  const chartRef = useRef<IChartApi | null>(null);
+  const seriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null);
 
-  const { selectedSymbol } = useTradingStore()
-  const { fetchChartData, chartData } = useMarketDataStore()
+  const { selectedSymbol } = useTradingStore();
+  const { fetchChartData, chartData } = useMarketDataStore();
 
   useEffect(() => {
-    if (!chartContainerRef.current) return
+    if (!chartContainerRef.current) return;
 
     // Create chart
     const chart = createChart(chartContainerRef.current, {
@@ -26,9 +26,9 @@ export default function TradingChart() {
       },
       width: chartContainerRef.current.clientWidth,
       height: chartContainerRef.current.clientHeight,
-    })
+    });
 
-    chartRef.current = chart
+    chartRef.current = chart;
 
     // Create candlestick series
     const candlestickSeries = chart.addCandlestickSeries({
@@ -37,9 +37,9 @@ export default function TradingChart() {
       borderVisible: false,
       wickUpColor: '#26a69a',
       wickDownColor: '#ef5350',
-    })
+    });
 
-    seriesRef.current = candlestickSeries
+    seriesRef.current = candlestickSeries;
 
     // Handle resize
     const handleResize = () => {
@@ -47,39 +47,39 @@ export default function TradingChart() {
         chartRef.current.applyOptions({
           width: chartContainerRef.current.clientWidth,
           height: chartContainerRef.current.clientHeight,
-        })
+        });
       }
-    }
+    };
 
-    window.addEventListener('resize', handleResize)
+    window.addEventListener('resize', handleResize);
 
     return () => {
-      window.removeEventListener('resize', handleResize)
-      chart.remove()
-    }
-  }, [])
+      window.removeEventListener('resize', handleResize);
+      chart.remove();
+    };
+  }, []);
 
   useEffect(() => {
     if (selectedSymbol && seriesRef.current) {
       // Fetch chart data for selected symbol
-      fetchChartData(selectedSymbol, '1h')
+      fetchChartData(selectedSymbol, '1h');
 
       // Load data into chart
-      const dataKey = `${selectedSymbol}_1h`
-      const data = chartData.get(dataKey)
+      const dataKey = `${selectedSymbol}_1h`;
+      const data = chartData.get(dataKey);
 
       if (data && data.length > 0) {
-        seriesRef.current.setData(data as any)
+        seriesRef.current.setData(data as any);
       }
     }
-  }, [selectedSymbol, fetchChartData, chartData])
+  }, [selectedSymbol, fetchChartData, chartData]);
 
   if (!selectedSymbol) {
     return (
       <div className="flex items-center justify-center h-full bg-bg-primary text-text-secondary">
         Select a symbol to view chart
       </div>
-    )
+    );
   }
 
   return (
@@ -91,12 +91,22 @@ export default function TradingChart() {
             <span className="font-bold text-lg">{selectedSymbol}</span>
           </div>
           <div className="flex gap-2">
-            <button className="px-2 py-1 text-xs bg-bg-secondary hover:bg-bg-tertiary rounded">1M</button>
-            <button className="px-2 py-1 text-xs bg-bg-secondary hover:bg-bg-tertiary rounded">5M</button>
-            <button className="px-2 py-1 text-xs bg-bg-secondary hover:bg-bg-tertiary rounded">15M</button>
+            <button className="px-2 py-1 text-xs bg-bg-secondary hover:bg-bg-tertiary rounded">
+              1M
+            </button>
+            <button className="px-2 py-1 text-xs bg-bg-secondary hover:bg-bg-tertiary rounded">
+              5M
+            </button>
+            <button className="px-2 py-1 text-xs bg-bg-secondary hover:bg-bg-tertiary rounded">
+              15M
+            </button>
             <button className="px-2 py-1 text-xs bg-brand text-white rounded">1H</button>
-            <button className="px-2 py-1 text-xs bg-bg-secondary hover:bg-bg-tertiary rounded">4H</button>
-            <button className="px-2 py-1 text-xs bg-bg-secondary hover:bg-bg-tertiary rounded">1D</button>
+            <button className="px-2 py-1 text-xs bg-bg-secondary hover:bg-bg-tertiary rounded">
+              4H
+            </button>
+            <button className="px-2 py-1 text-xs bg-bg-secondary hover:bg-bg-tertiary rounded">
+              1D
+            </button>
           </div>
         </div>
       </div>
@@ -104,5 +114,5 @@ export default function TradingChart() {
       {/* Chart Container */}
       <div ref={chartContainerRef} className="w-full h-full pt-12" />
     </div>
-  )
+  );
 }

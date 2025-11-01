@@ -6,5 +6,5 @@ export default function Positions() {
         <p className="text-text-secondary">Full-page positions view will be implemented here</p>
       </div>
     </div>
-  )
+  );
 }

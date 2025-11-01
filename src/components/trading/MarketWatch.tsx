@@ -1,25 +1,26 @@
-import { useEffect } from 'react'
-import { useMarketDataStore } from '../../store/marketDataStore'
-import { useTradingStore } from '../../store/tradingStore'
-import { formatPrice, formatPercent } from '../../utils/formatting'
+import { useEffect } from 'react';
+import { useMarketDataStore } from '../../store/marketDataStore';
+import { useTradingStore } from '../../store/tradingStore';
+import { formatPrice, formatPercent } from '../../utils/formatting';
 
 export default function MarketWatch() {
-  const { watchlist, prices, connectWebSocket, disconnectWebSocket, connectionStatus } = useMarketDataStore()
-  const { selectSymbol } = useTradingStore()
+  const { watchlist, prices, connectWebSocket, disconnectWebSocket, connectionStatus } =
+    useMarketDataStore();
+  const { selectSymbol } = useTradingStore();
 
   useEffect(() => {
     // Connect to market data on mount
-    connectWebSocket()
+    connectWebSocket();
 
     // Disconnect on unmount
     return () => {
-      disconnectWebSocket()
-    }
-  }, [connectWebSocket, disconnectWebSocket])
+      disconnectWebSocket();
+    };
+  }, [connectWebSocket, disconnectWebSocket]);
 
   const handleSymbolClick = (symbol: string) => {
-    selectSymbol(symbol)
-  }
+    selectSymbol(symbol);
+  };
 
   return (
     <div className="bg-bg-primary border-b border-border-color">
@@ -27,11 +28,15 @@ export default function MarketWatch() {
       <div className="px-4 py-2 border-b border-border-color flex items-center justify-between">
         <h3 className="font-bold">Market Watch</h3>
         <div className="flex items-center gap-2">
-          <div className={`w-2 h-2 rounded-full ${
-            connectionStatus === 'connected' ? 'bg-success' :
-            connectionStatus === 'reconnecting' ? 'bg-warning animate-pulse' :
-            'bg-danger'
-          }`} />
+          <div
+            className={`w-2 h-2 rounded-full ${
+              connectionStatus === 'connected'
+                ? 'bg-success'
+                : connectionStatus === 'reconnecting'
+                ? 'bg-warning animate-pulse'
+                : 'bg-danger'
+            }`}
+          />
           <span className="text-xs text-text-secondary capitalize">{connectionStatus}</span>
         </div>
       </div>
@@ -50,7 +55,7 @@ export default function MarketWatch() {
           </thead>
           <tbody>
             {watchlist.map((symbol) => {
-              const priceData = prices.get(symbol)
+              const priceData = prices.get(symbol);
 
               return (
                 <tr
@@ -68,15 +73,19 @@ export default function MarketWatch() {
                   <td className="px-4 py-2 text-right font-mono text-text-secondary">
                     {priceData ? priceData.spread.toFixed(5) : '—'}
                   </td>
-                  <td className={`px-4 py-2 text-right font-mono ${
-                    priceData && priceData.changePercent > 0 ? 'text-success' :
-                    priceData && priceData.changePercent < 0 ? 'text-danger' :
-                    'text-text-secondary'
-                  }`}>
+                  <td
+                    className={`px-4 py-2 text-right font-mono ${
+                      priceData && priceData.changePercent > 0
+                        ? 'text-success'
+                        : priceData && priceData.changePercent < 0
+                        ? 'text-danger'
+                        : 'text-text-secondary'
+                    }`}
+                  >
                     {priceData ? formatPercent(priceData.changePercent) : '—'}
                   </td>
                 </tr>
-              )
+              );
             })}
           </tbody>
         </table>
@@ -88,5 +97,5 @@ export default function MarketWatch() {
         </div>
       )}
     </div>
-  )
+  );
 }

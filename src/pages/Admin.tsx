@@ -1,37 +1,55 @@
-import { useState, useEffect } from 'react'
-import { Tabs, Table, Button, Modal, TextInput, Select, Textarea, Badge, Alert, NumberInput } from '@mantine/core'
-import { useAuthStore } from '../store/authStore'
-import { supabase } from '../services/supabase'
-import { UserProfile, KYCDocument } from '../types/user'
-import { fetchPendingKYC, fetchUserKYCDocuments, getKYCDocumentURL, approveKYC, rejectKYC, getKYCStats } from '../services/kyc'
-import { formatDate } from '../utils/formatting'
+import { useState, useEffect, useMemo } from 'react';
+import {
+  Tabs,
+  Table,
+  Button,
+  Modal,
+  TextInput,
+  Select,
+  Textarea,
+  Badge,
+  Alert,
+  NumberInput,
+} from '@mantine/core';
+import { useAuthStore } from '../store/authStore';
+import { supabase } from '../services/supabase';
+import { UserProfile, KYCDocument } from '../types/user';
+import {
+  fetchPendingKYC,
+  fetchUserKYCDocuments,
+  getKYCDocumentURL,
+  approveKYC,
+  rejectKYC,
+  getKYCStats,
+} from '../services/kyc';
+import { formatDate } from '../utils/formatting';
 
 export default function Admin() {
-  const { user, profile, logout } = useAuthStore()
-  const [activeTab, setActiveTab] = useState<string>('kyc')
+  const { user, profile, logout } = useAuthStore();
+  const [activeTab, setActiveTab] = useState<string>('kyc');
 
   // KYC Review State
-  const [pendingKYC, setPendingKYC] = useState<UserProfile[]>([])
-  const [selectedUser, setSelectedUser] = useState<UserProfile | null>(null)
-  const [userDocuments, setUserDocuments] = useState<KYCDocument[]>([])
-  const [documentURLs, setDocumentURLs] = useState<Record<string, string>>({})
-  const [showKYCModal, setShowKYCModal] = useState(false)
-  const [showRejectModal, setShowRejectModal] = useState(false)
-  const [rejectionReason, setRejectionReason] = useState('')
-  const [initialBalance, setInitialBalance] = useState(50000)
+  const [pendingKYC, setPendingKYC] = useState<UserProfile[]>([]);
+  const [selectedUser, setSelectedUser] = useState<UserProfile | null>(null);
+  const [userDocuments, setUserDocuments] = useState<KYCDocument[]>([]);
+  const [documentURLs, setDocumentURLs] = useState<Record<string, string>>({});
+  const [showKYCModal, setShowKYCModal] = useState(false);
+  const [showRejectModal, setShowRejectModal] = useState(false);
+  const [rejectionReason, setRejectionReason] = useState('');
+  const [initialBalance, setInitialBalance] = useState(50000);
 
   // User Management State
-  const [allUsers, setAllUsers] = useState<UserProfile[]>([])
-  const [userFilter, setUserFilter] = useState<'all' | 'active' | 'suspended' | 'closed'>('all')
-  const [userSearch, setUserSearch] = useState('')
+  const [allUsers, setAllUsers] = useState<UserProfile[]>([]);
+  const [userFilter, setUserFilter] = useState<'all' | 'active' | 'suspended' | 'closed'>('all');
+  const [userSearch, setUserSearch] = useState('');
 
   // Balance Management State
-  const [selectedBalanceUser, setSelectedBalanceUser] = useState<UserProfile | null>(null)
-  const [balanceSearchQuery, setBalanceSearchQuery] = useState('')
-  const [balanceSearchResults, setBalanceSearchResults] = useState<UserProfile[]>([])
-  const [transactionType, setTransactionType] = useState<'credit' | 'debit'>('credit')
-  const [transactionAmount, setTransactionAmount] = useState<number>(0)
-  const [transactionNote, setTransactionNote] = useState('')
+  const [selectedBalanceUser, setSelectedBalanceUser] = useState<UserProfile | null>(null);
+  const [balanceSearchQuery, setBalanceSearchQuery] = useState('');
+  const [balanceSearchResults, setBalanceSearchResults] = useState<UserProfile[]>([]);
+  const [transactionType, setTransactionType] = useState<'credit' | 'debit'>('credit');
+  const [transactionAmount, setTransactionAmount] = useState<number>(0);
+  const [transactionNote, setTransactionNote] = useState('');
 
   // System Overview State
   const [systemStats, setSystemStats] = useState({
@@ -42,60 +60,53 @@ export default function Admin() {
     kycPending: 0,
     kycApproved: 0,
     kycRejected: 0,
-  })
+  });
 
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const [success, setSuccess] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
 
-  // Load pending KYC on mount
-  useEffect(() => {
-    if (activeTab === 'kyc') {
-      loadPendingKYC()
-    } else if (activeTab === 'users') {
-      loadAllUsers()
-    } else if (activeTab === 'overview') {
-      loadSystemStats()
-    }
-  }, [activeTab])
+  // stable 'now' value to keep render pure
+  const now = useMemo(() => Date.now(), []);
 
-  const loadPendingKYC = async () => {
-    setLoading(true)
-    const { users, error } = await fetchPendingKYC()
+  // hoisted functions (moved above the effect) so they can be referenced safely
+  async function loadPendingKYC() {
+    setLoading(true);
+    const { users, error } = await fetchPendingKYC();
     if (error) {
-      setError(error)
+      setError(error);
     } else {
-      setPendingKYC(users)
+      setPendingKYC(users);
     }
-    setLoading(false)
+    setLoading(false);
   }
 
-  const loadAllUsers = async () => {
-    setLoading(true)
+  async function loadAllUsers() {
+    setLoading(true);
     const { data, error } = await supabase
       .from('users')
       .select('*')
-      .order('created_at', { ascending: false })
+      .order('created_at', { ascending: false });
 
     if (error) {
-      setError(error.message)
+      setError(error.message);
     } else {
-      setAllUsers(data as UserProfile[])
+      setAllUsers(data as UserProfile[]);
     }
-    setLoading(false)
+    setLoading(false);
   }
 
-  const loadSystemStats = async () => {
-    setLoading(true)
-    const { data: users, error } = await supabase.from('users').select('*')
+  async function loadSystemStats() {
+    setLoading(true);
+    const { data: users, error } = await supabase.from('users').select('*');
 
     if (error) {
-      setError(error.message)
-      setLoading(false)
-      return
+      setError(error.message);
+      setLoading(false);
+      return;
     }
 
-    const stats = await getKYCStats()
+    const stats = await getKYCStats();
 
     setSystemStats({
       totalUsers: users.length,
@@ -105,121 +116,132 @@ export default function Admin() {
       kycPending: stats.pending,
       kycApproved: stats.approved,
       kycRejected: stats.rejected,
-    })
+    });
 
-    setLoading(false)
+    setLoading(false);
   }
+
+  // Load pending KYC on mount
+  useEffect(() => {
+    if (activeTab === 'kyc') {
+      loadPendingKYC();
+    } else if (activeTab === 'users') {
+      loadAllUsers();
+    } else if (activeTab === 'overview') {
+      loadSystemStats();
+    }
+  }, [activeTab]);
 
   const openKYCReview = async (user: UserProfile) => {
-    setSelectedUser(user)
-    setShowKYCModal(true)
+    setSelectedUser(user);
+    setShowKYCModal(true);
 
     // Fetch user's KYC documents
-    const { documents, error } = await fetchUserKYCDocuments(user.id)
+    const { documents, error } = await fetchUserKYCDocuments(user.id);
     if (error) {
-      setError(error)
-      return
+      setError(error);
+      return;
     }
 
-    setUserDocuments(documents)
+    setUserDocuments(documents);
 
     // Generate signed URLs for documents
-    const urls: Record<string, string> = {}
+    const urls: Record<string, string> = {};
     for (const doc of documents) {
-      const { url, error: urlError } = await getKYCDocumentURL(doc.file_path)
+      const { url, error: urlError } = await getKYCDocumentURL(doc.file_path);
       if (!urlError && url) {
-        urls[doc.id] = url
+        urls[doc.id] = url;
       }
     }
-    setDocumentURLs(urls)
-  }
+    setDocumentURLs(urls);
+  };
 
   const handleApproveKYC = async () => {
-    if (!selectedUser || !user) return
+    if (!selectedUser || !user) return;
 
-    setLoading(true)
-    setError(null)
+    setLoading(true);
+    setError(null);
 
     const { error: approvalError } = await approveKYC({
       userId: selectedUser.id,
       initialBalance,
       reviewedBy: user.id,
-    })
+    });
 
     if (approvalError) {
-      setError(approvalError)
+      setError(approvalError);
     } else {
-      setSuccess(`KYC approved for ${selectedUser.email}`)
-      setShowKYCModal(false)
-      loadPendingKYC()
+      setSuccess(`KYC approved for ${selectedUser.email}`);
+      setShowKYCModal(false);
+      loadPendingKYC();
     }
 
-    setLoading(false)
-  }
+    setLoading(false);
+  };
 
   const handleRejectKYC = async () => {
-    if (!selectedUser || !user) return
+    if (!selectedUser || !user) return;
 
     if (!rejectionReason || rejectionReason.length < 10) {
-      setError('Rejection reason must be at least 10 characters')
-      return
+      setError('Rejection reason must be at least 10 characters');
+      return;
     }
 
-    setLoading(true)
-    setError(null)
+    setLoading(true);
+    setError(null);
 
     const { error: rejectionError } = await rejectKYC({
       userId: selectedUser.id,
       rejectionReason,
       reviewedBy: user.id,
-    })
+    });
 
     if (rejectionError) {
-      setError(rejectionError)
+      setError(rejectionError);
     } else {
-      setSuccess(`KYC rejected for ${selectedUser.email}`)
-      setShowRejectModal(false)
-      setShowKYCModal(false)
-      setRejectionReason('')
-      loadPendingKYC()
+      setSuccess(`KYC rejected for ${selectedUser.email}`);
+      setShowRejectModal(false);
+      setShowKYCModal(false);
+      setRejectionReason('');
+      loadPendingKYC();
     }
 
-    setLoading(false)
-  }
+    setLoading(false);
+  };
 
   const searchUsers = async (query: string) => {
     if (query.length < 2) {
-      setBalanceSearchResults([])
-      return
+      setBalanceSearchResults([]);
+      return;
     }
 
     const { data, error } = await supabase
       .from('users')
       .select('*')
       .or(`email.ilike.%${query}%,full_name.ilike.%${query}%`)
-      .limit(10)
+      .limit(10);
 
     if (!error && data) {
-      setBalanceSearchResults(data as UserProfile[])
+      setBalanceSearchResults(data as UserProfile[]);
     }
-  }
+  };
 
   const selectBalanceUser = async (user: UserProfile) => {
-    setSelectedBalanceUser(user)
-    setBalanceSearchResults([])
-    setBalanceSearchQuery(user.email)
-  }
+    setSelectedBalanceUser(user);
+    setBalanceSearchResults([]);
+    setBalanceSearchQuery(user.email);
+  };
 
   const handleBalanceAdjustment = async () => {
-    if (!selectedBalanceUser || !user) return
+    if (!selectedBalanceUser || !user) return;
 
     if (transactionAmount <= 0) {
-      setError('Amount must be greater than 0')
-      return
+      setError('Amount must be greater than 0');
+      return;
     }
 
-    setLoading(true)
-    setError(null)
+    setLoading(true);
+    setError(null);
 
     try {
       // Get current wallet
@@ -227,24 +249,26 @@ export default function Admin() {
         .from('wallets')
         .select('*')
         .eq('user_id', selectedBalanceUser.id)
-        .single()
+        .single();
 
       if (walletError || !wallet) {
-        setError('Wallet not found')
-        setLoading(false)
-        return
+        setError('Wallet not found');
+        setLoading(false);
+        return;
       }
 
       // Validate debit amount
       if (transactionType === 'debit' && transactionAmount > wallet.balance) {
-        setError('Debit amount cannot exceed current balance')
-        setLoading(false)
-        return
+        setError('Debit amount cannot exceed current balance');
+        setLoading(false);
+        return;
       }
 
-      const balanceBefore = wallet.balance
+      const balanceBefore = wallet.balance;
       const newBalance =
-        transactionType === 'credit' ? balanceBefore + transactionAmount : balanceBefore - transactionAmount
+        transactionType === 'credit'
+          ? balanceBefore + transactionAmount
+          : balanceBefore - transactionAmount;
 
       // Update wallet
       const { error: updateError } = await supabase
@@ -254,12 +278,12 @@ export default function Admin() {
           equity: newBalance,
           margin_free: newBalance - wallet.margin_used,
         })
-        .eq('user_id', selectedBalanceUser.id)
+        .eq('user_id', selectedBalanceUser.id);
 
       if (updateError) {
-        setError(updateError.message)
-        setLoading(false)
-        return
+        setError(updateError.message);
+        setLoading(false);
+        return;
       }
 
       // Create transaction record
@@ -271,32 +295,30 @@ export default function Admin() {
         balance_after: newBalance,
         admin_note: transactionNote || `${transactionType} by admin`,
         created_by: user.id,
-      })
+      });
 
-      setSuccess(`Balance ${transactionType}ed successfully for ${selectedBalanceUser.email}`)
-      setTransactionAmount(0)
-      setTransactionNote('')
-      setSelectedBalanceUser(null)
-      setBalanceSearchQuery('')
+      setSuccess(`Balance ${transactionType}ed successfully for ${selectedBalanceUser.email}`);
+      setTransactionAmount(0);
+      setTransactionNote('');
+      setSelectedBalanceUser(null);
+      setBalanceSearchQuery('');
     } catch (err: any) {
-      setError(err.message || 'Failed to adjust balance')
+      setError(err.message || 'Failed to adjust balance');
     }
 
-    setLoading(false)
-  }
+    setLoading(false);
+  };
 
   const filteredUsers = allUsers.filter((user) => {
-    const matchesFilter =
-      userFilter === 'all' ||
-      user.account_status === userFilter
+    const matchesFilter = userFilter === 'all' || user.account_status === userFilter;
 
     const matchesSearch =
       userSearch === '' ||
       user.email.toLowerCase().includes(userSearch.toLowerCase()) ||
-      user.full_name?.toLowerCase().includes(userSearch.toLowerCase())
+      user.full_name?.toLowerCase().includes(userSearch.toLowerCase());
 
-    return matchesFilter && matchesSearch
-  })
+    return matchesFilter && matchesSearch;
+  });
 
   return (
     <div className="min-h-screen bg-bg-primary text-text-primary">
@@ -305,7 +327,9 @@ export default function Admin() {
         <div className="flex justify-between items-center">
           <div>
             <h1 className="text-2xl font-bold text-brand">TradeX Pro - Admin Panel</h1>
-            <p className="text-sm text-text-secondary">Welcome, {profile?.full_name || user?.email}</p>
+            <p className="text-sm text-text-secondary">
+              Welcome, {profile?.full_name || user?.email}
+            </p>
           </div>
           <Button onClick={logout} variant="outline" className="border-border-color">
             Logout
@@ -368,10 +392,10 @@ export default function Admin() {
                 </thead>
                 <tbody>
                   {pendingKYC.map((user) => {
-                    const submittedDate = new Date(user.kyc_submitted_at!)
+                    const submittedDate = new Date(user.kyc_submitted_at!);
                     const daysPending = Math.floor(
-                      (Date.now() - submittedDate.getTime()) / (1000 * 60 * 60 * 24)
-                    )
+                      (now - submittedDate.getTime()) / (1000 * 60 * 60 * 24)
+                    );
 
                     return (
                       <tr key={user.id}>
@@ -380,15 +404,21 @@ export default function Admin() {
                         <td>{user.country}</td>
                         <td>{formatDate(user.kyc_submitted_at!)}</td>
                         <td>
-                          <Badge color={daysPending > 2 ? 'red' : 'yellow'}>{daysPending} days</Badge>
+                          <Badge color={daysPending > 2 ? 'red' : 'yellow'}>
+                            {daysPending} days
+                          </Badge>
                         </td>
                         <td>
-                          <Button size="sm" onClick={() => openKYCReview(user)} className="bg-brand">
+                          <Button
+                            size="sm"
+                            onClick={() => openKYCReview(user)}
+                            className="bg-brand"
+                          >
                             Review
                           </Button>
                         </td>
                       </tr>
-                    )
+                    );
                   })}
                 </tbody>
               </Table>
@@ -486,8 +516,8 @@ export default function Admin() {
                 placeholder="Enter email or name..."
                 value={balanceSearchQuery}
                 onChange={(e) => {
-                  setBalanceSearchQuery(e.target.value)
-                  searchUsers(e.target.value)
+                  setBalanceSearchQuery(e.target.value);
+                  searchUsers(e.target.value);
                 }}
                 className="mb-2"
               />
@@ -649,9 +679,14 @@ export default function Admin() {
             <h3 className="font-bold mb-4">Documents</h3>
             <div className="space-y-4 mb-6">
               {userDocuments.map((doc) => (
-                <div key={doc.id} className="bg-bg-secondary p-4 rounded border border-border-color">
+                <div
+                  key={doc.id}
+                  className="bg-bg-secondary p-4 rounded border border-border-color"
+                >
                   <div className="font-bold mb-2">
-                    {doc.document_type === 'proof_of_identity' ? 'Proof of Identity' : 'Proof of Address'}
+                    {doc.document_type === 'proof_of_identity'
+                      ? 'Proof of Identity'
+                      : 'Proof of Address'}
                   </div>
                   <div className="text-sm text-text-secondary mb-2">
                     {doc.file_name} ({(doc.file_size / 1024 / 1024).toFixed(2)} MB)
@@ -750,5 +785,5 @@ export default function Admin() {
         </div>
       </Modal>
     </div>
-  )
+  );
 }

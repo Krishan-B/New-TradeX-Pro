@@ -1,11 +1,12 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import { MantineProvider } from '@mantine/core'
-import { Notifications } from '@mantine/notifications'
-import App from './App.tsx'
-import './index.css'
-import '@mantine/core/styles.css'
-import '@mantine/notifications/styles.css'
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { MantineProvider } from '@mantine/core';
+import { Notifications } from '@mantine/notifications';
+import App from './App.tsx';
+import reportWebVitals from './utils/analytics';
+import './index.css';
+import '@mantine/core/styles.css';
+import '@mantine/notifications/styles.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -31,5 +32,22 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
       <Notifications position="top-right" />
       <App />
     </MantineProvider>
-  </React.StrictMode>,
-)
+  </React.StrictMode>
+);
+
+// Report web vitals metrics
+reportWebVitals((metric) => {
+  // Log metrics to console in development
+  if (process.env.NODE_ENV === 'development') {
+    console.log(metric);
+  }
+  // In production, you can send metrics to your analytics service
+  if (process.env.NODE_ENV === 'production') {
+    // Example: Send to analytics
+    // analytics.send({
+    //   name: metric.name,
+    //   value: metric.value,
+    //   delta: metric.delta,
+    // });
+  }
+});

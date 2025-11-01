@@ -1,8 +1,12 @@
-import { useEffect } from 'react'
-import { usePortfolioStore } from '../../store/portfolioStore'
-import { useTradingStore } from '../../store/tradingStore'
-import { formatCurrency, formatMarginLevelWithColor, formatPnLWithColor } from '../../utils/formatting'
-import { MARGIN_CALL_LEVEL } from '../../config/constants'
+import { useEffect } from 'react';
+import { usePortfolioStore } from '../../store/portfolioStore';
+import { useTradingStore } from '../../store/tradingStore';
+import {
+  formatCurrency,
+  formatMarginLevelWithColor,
+  formatPnLWithColor,
+} from '../../utils/formatting';
+import { MARGIN_CALL_LEVEL } from '../../config/constants';
 
 export default function PortfolioFooter() {
   const {
@@ -14,22 +18,22 @@ export default function PortfolioFooter() {
     floatingPnL,
     fetchWallet,
     updateWallet,
-  } = usePortfolioStore()
+  } = usePortfolioStore();
 
-  const { openPositions } = useTradingStore()
+  const { openPositions } = useTradingStore();
 
   useEffect(() => {
     // Fetch wallet on mount
-    fetchWallet()
-  }, [fetchWallet])
+    fetchWallet();
+  }, [fetchWallet]);
 
   useEffect(() => {
     // Update wallet calculations when positions change
-    updateWallet(openPositions)
-  }, [openPositions, updateWallet])
+    updateWallet(openPositions);
+  }, [openPositions, updateWallet]);
 
-  const marginLevelFormatted = formatMarginLevelWithColor(marginLevel)
-  const pnlFormatted = formatPnLWithColor(floatingPnL)
+  const marginLevelFormatted = formatMarginLevelWithColor(marginLevel);
+  const pnlFormatted = formatPnLWithColor(floatingPnL);
 
   return (
     <div className="bg-bg-tertiary border-t-2 border-border-color px-6 py-4">
@@ -86,7 +90,8 @@ export default function PortfolioFooter() {
                 : 'text-text-secondary'
             }`}
           >
-            {pnlFormatted.sign}{pnlFormatted.formatted}
+            {pnlFormatted.sign}
+            {pnlFormatted.formatted}
           </span>
         </div>
       </div>
@@ -98,11 +103,12 @@ export default function PortfolioFooter() {
           <div className="flex-1">
             <div className="font-bold text-white">MARGIN CALL</div>
             <div className="text-sm text-white/90">
-              Your margin level is below {MARGIN_CALL_LEVEL}%. Close positions or your account will be automatically stopped out at 50%.
+              Your margin level is below {MARGIN_CALL_LEVEL}%. Close positions or your account will
+              be automatically stopped out at 50%.
             </div>
           </div>
         </div>
       )}
     </div>
-  )
+  );
 }
