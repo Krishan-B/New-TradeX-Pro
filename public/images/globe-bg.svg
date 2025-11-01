@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="800" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Main Globe Circle -->
+  <circle cx="400" cy="400" r="380" stroke="#28A745" stroke-width="2" fill="none" opacity="0.1"/>
+  
+  <!-- Latitude Lines -->
+  <path d="M400 20C618.071 20 795 196.929 795 415" stroke="#28A745" stroke-width="1" opacity="0.1"/>
+  <path d="M400 120C563.594 120 696 252.406 696 416" stroke="#28A745" stroke-width="1" opacity="0.1"/>
+  <path d="M400 220C508.366 220 596 307.634 596 416" stroke="#28A745" stroke-width="1" opacity="0.1"/>
+  
+  <!-- Longitude Lines -->
+  <line x1="400" y1="20" x2="400" y2="780" stroke="#28A745" stroke-width="1" opacity="0.1"/>
+  <line x1="20" y1="400" x2="780" y2="400" stroke="#28A745" stroke-width="1" opacity="0.1"/>
+  
+  <!-- Connection Points -->
+  <circle cx="300" cy="300" r="4" fill="#00A859" opacity="0.8"/>
+  <circle cx="500" cy="400" r="4" fill="#00A859" opacity="0.8"/>
+  <circle cx="350" cy="550" r="4" fill="#00A859" opacity="0.8"/>
+  
+  <!-- Connection Lines -->
+  <path d="M300 300L500 400L350 550Z" stroke="#00A859" stroke-width="1" opacity="0.3"/>
+</svg>

@@ -1,287 +1,474 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@mantine/core';
-import { APP_NAME, APP_DESCRIPTION, LEGAL_DISCLAIMER } from '../config/constants';
+import { APP_NAME, LEGAL_DISCLAIMER } from '../config/constants';
+import MainNavigation from '../components/navigation/MainNavigation';
+import { NavigationProvider } from '../components/navigation/NavigationContext';
+import FixedActionBar from '../components/layout/FixedActionBar';
+import { TrustIndicators } from '../components/common/TrustIndicators';
 
 export default function Landing() {
+  // Wrap the entire page in NavigationProvider
+  return <NavigationProvider>{renderContent()}</NavigationProvider>;
+}
+
+function renderContent() {
   return (
-    <div className="min-h-screen bg-bg-primary text-text-primary">
+    <div className="min-h-screen bg-white text-text-dark">
       {/* Header */}
-      <header className="border-b border-border-color bg-bg-tertiary">
-        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <h1 className="text-2xl font-bold text-brand">{APP_NAME}</h1>
-          <div className="flex gap-4">
-            <Link to="/login">
-              <Button variant="subtle" className="text-text-primary hover:bg-bg-secondary">
-                Login
-              </Button>
-            </Link>
-            <Link to="/register">
-              <Button className="bg-brand hover:bg-brand/80">Get Started</Button>
-            </Link>
-          </div>
-        </div>
-      </header>
+      <MainNavigation />
 
       {/* Hero Section */}
-      <section className="container mx-auto px-4 py-20 text-center">
-        <h2 className="text-5xl md:text-6xl font-bold mb-6 text-text-primary">
-          Master Trading Without Risk
-        </h2>
-        <p className="text-xl md:text-2xl text-text-secondary mb-4 max-w-3xl mx-auto">
-          {APP_DESCRIPTION}
-        </p>
-        <p className="text-lg text-text-secondary mb-8 max-w-2xl mx-auto">
-          IC Markets-inspired platform with real-time market data, professional tools, and virtual
-          funds
-        </p>
-
-        <div className="flex flex-col sm:flex-row justify-center gap-4 mb-12">
-          <Link to="/register">
-            <Button size="xl" className="bg-brand hover:bg-brand/80 h-14 px-8 text-lg font-bold">
-              Start Trading Now
-            </Button>
-          </Link>
-          <Link to="/login">
-            <Button
-              size="xl"
-              variant="outline"
-              className="border-border-color hover:bg-bg-secondary h-14 px-8 text-lg"
-            >
-              Sign In
-            </Button>
-          </Link>
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand to-brand-secondary text-white">
+        {/* Globe Background */}
+        <div className="absolute inset-0 opacity-20">
+          <img src="/images/globe-bg.svg" alt="" className="w-full h-full object-cover" />
         </div>
 
-        {/* Key Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mt-16">
-          <div className="bg-bg-secondary p-4 rounded-lg border border-border-color">
-            <div className="text-3xl font-bold text-brand mb-1">5</div>
-            <div className="text-sm text-text-secondary">Asset Classes</div>
+        {/* Content */}
+        <div className="container mx-auto px-4 py-24 relative">
+          <div className="max-w-5xl mx-auto text-center">
+            {/* Partner Badge */}
+            <div className="inline-flex items-center bg-white/10 rounded-full px-4 py-1 mb-8">
+              <span className="text-sm opacity-90">Produced in partnership with Bloomberg</span>
+            </div>
+
+            {/* Main Title */}
+            <h2 className="text-5xl md:text-7xl font-bold font-heading mb-6">TX Your Trade 5</h2>
+            <p className="text-xl md:text-2xl mb-8 opacity-90">
+              Explore the latest season of TXYT with leading experts
+            </p>
+
+            {/* Video Player */}
+            <div className="relative w-full max-w-4xl mx-auto mb-12 rounded-lg overflow-hidden shadow-2xl">
+              <div className="aspect-w-16 aspect-h-9 bg-black/50">
+                <iframe
+                  src="https://www.youtube.com/embed/your-video-id?autoplay=0&controls=1&modestbranding=1"
+                  title="TradeX Pro Platform Tour"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  className="w-full h-full"
+                ></iframe>
+              </div>
+            </div>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row justify-center gap-4">
+              <Link to="/demo">
+                <Button
+                  size="xl"
+                  className="bg-white text-brand hover:bg-white/90 h-14 px-8 text-lg font-bold"
+                >
+                  Watch Now
+                </Button>
+              </Link>
+            </div>
           </div>
-          <div className="bg-bg-secondary p-4 rounded-lg border border-border-color">
-            <div className="text-3xl font-bold text-brand mb-1">17+</div>
-            <div className="text-sm text-text-secondary">Symbols</div>
-          </div>
-          <div className="bg-bg-secondary p-4 rounded-lg border border-border-color">
-            <div className="text-3xl font-bold text-brand mb-1">1:500</div>
-            <div className="text-sm text-text-secondary">Max Leverage</div>
-          </div>
-          <div className="bg-bg-secondary p-4 rounded-lg border border-border-color">
-            <div className="text-3xl font-bold text-brand mb-1">24/5</div>
-            <div className="text-sm text-text-secondary">Trading Hours</div>
+        </div>
+
+        {/* Bottom Stats Bar */}
+        <div className="w-full border-t border-white/10 bg-white/5 backdrop-blur-sm">
+          <div className="container mx-auto px-4 py-4 flex flex-wrap md:flex-nowrap justify-between items-center gap-6">
+            {/* Trustpilot Rating */}
+            <div className="flex items-center gap-2">
+              <img src="/images/badges/trustpilot-stars.svg" alt="5 Star Rating" className="h-6" />
+              <span className="text-sm opacity-90">Excellent on Trustpilot</span>
+            </div>
+
+            {/* Social Proof Stats */}
+            <div className="flex flex-wrap gap-8">
+              <div className="flex flex-col">
+                <span className="text-xl font-bold">$1.1T+</span>
+                <span className="text-sm opacity-90">Monthly Volume</span>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xl font-bold">89,000+</span>
+                <span className="text-sm opacity-90">Active Clients</span>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xl font-bold">0.0 ms</span>
+                <span className="text-sm opacity-90">Execution Speed</span>
+              </div>
+            </div>
+
+            {/* Live Support */}
+            <button className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+              <img src="/images/icons/chat-bubble.svg" alt="Chat" className="h-6 w-6" />
+              <span className="text-sm">24/7 Support</span>
+            </button>
           </div>
         </div>
       </section>
 
-      {/* Asset Classes Section */}
-      <section className="bg-bg-secondary py-20">
+      {/* Trust Indicators */}
+      <section className="bg-bg-secondary py-12">
         <div className="container mx-auto px-4">
-          <h3 className="text-4xl font-bold text-center mb-4">Trade 5 Major Asset Classes</h3>
-          <p className="text-center text-text-secondary mb-12 max-w-2xl mx-auto">
-            Experience professional-grade trading across multiple markets with realistic spreads and
-            leverage
-          </p>
-
-          <div className="grid md:grid-cols-5 gap-6">
-            <div className="bg-bg-primary p-6 rounded-lg border border-border-color text-center">
-              <div className="text-4xl mb-3">📊</div>
-              <h4 className="text-xl font-bold mb-2">Forex</h4>
-              <p className="text-sm text-text-secondary mb-3">
-                Major, minor, and exotic currency pairs
-              </p>
-              <div className="text-xs text-text-secondary">
-                <div>Leverage: up to 1:500</div>
-                <div>EURUSD, GBPUSD, USDJPY</div>
-              </div>
-            </div>
-
-            <div className="bg-bg-primary p-6 rounded-lg border border-border-color text-center">
-              <div className="text-4xl mb-3">📈</div>
-              <h4 className="text-xl font-bold mb-2">Stocks</h4>
-              <p className="text-sm text-text-secondary mb-3">US equities and tech giants</p>
-              <div className="text-xs text-text-secondary">
-                <div>Leverage: up to 1:20</div>
-                <div>AAPL, TSLA, MSFT, GOOGL</div>
-              </div>
-            </div>
-
-            <div className="bg-bg-primary p-6 rounded-lg border border-border-color text-center">
-              <div className="text-4xl mb-3">📉</div>
-              <h4 className="text-xl font-bold mb-2">Indices</h4>
-              <p className="text-sm text-text-secondary mb-3">Global market indices</p>
-              <div className="text-xs text-text-secondary">
-                <div>Leverage: up to 1:100</div>
-                <div>S&P500, NASDAQ100, DAX</div>
-              </div>
-            </div>
-
-            <div className="bg-bg-primary p-6 rounded-lg border border-border-color text-center">
-              <div className="text-4xl mb-3">🥇</div>
-              <h4 className="text-xl font-bold mb-2">Commodities</h4>
-              <p className="text-sm text-text-secondary mb-3">Precious metals and energy</p>
-              <div className="text-xs text-text-secondary">
-                <div>Leverage: up to 1:200</div>
-                <div>Gold, Silver, Crude Oil</div>
-              </div>
-            </div>
-
-            <div className="bg-bg-primary p-6 rounded-lg border border-border-color text-center">
-              <div className="text-4xl mb-3">₿</div>
-              <h4 className="text-xl font-bold mb-2">Crypto</h4>
-              <p className="text-sm text-text-secondary mb-3">Major cryptocurrencies</p>
-              <div className="text-xs text-text-secondary">
-                <div>Leverage: up to 1:10</div>
-                <div>BTC, ETH</div>
-              </div>
-            </div>
-          </div>
+          <TrustIndicators className="max-w-4xl mx-auto" />
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="container mx-auto px-4 py-20">
-        <h3 className="text-4xl font-bold text-center mb-4">Professional Trading Features</h3>
-        <p className="text-center text-text-secondary mb-12 max-w-2xl mx-auto">
-          Everything you need to learn trading in a risk-free environment
-        </p>
+      {/* Key Stats */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mt-16">
+        <div className="bg-bg-secondary p-4 rounded-lg border border-border-color">
+          <div className="text-3xl font-bold text-brand mb-1">5</div>
+          <div className="text-sm text-text-secondary">Asset Classes</div>
+        </div>
+        <div className="bg-bg-secondary p-4 rounded-lg border border-border-color">
+          <div className="text-3xl font-bold text-brand mb-1">17+</div>
+          <div className="text-sm text-text-secondary">Symbols</div>
+        </div>
+        <div className="bg-bg-secondary p-4 rounded-lg border border-border-color">
+          <div className="text-3xl font-bold text-brand mb-1">1:500</div>
+          <div className="text-sm text-text-secondary">Max Leverage</div>
+        </div>
+        <div className="bg-bg-secondary p-4 rounded-lg border border-border-color">
+          <div className="text-3xl font-bold text-brand mb-1">24/5</div>
+          <div className="text-sm text-text-secondary">Trading Hours</div>
+        </div>
+      </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          <div className="bg-bg-secondary p-8 rounded-lg border border-border-color">
-            <div className="w-12 h-12 bg-brand/20 rounded-lg flex items-center justify-center mb-4">
-              <svg
-                className="w-6 h-6 text-brand"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-                />
-              </svg>
-            </div>
-            <h4 className="text-xl font-bold mb-3">Real-Time Market Data</h4>
-            <p className="text-text-secondary">
-              Live price feeds via Twelve Data API. Experience actual market conditions with
-              realistic spreads and slippage simulation.
+      {/* Trading Features Section */}
+      <section className="relative py-24 overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 bg-gradient-to-b from-white to-gray-50"></div>
+
+        <div className="container mx-auto px-4 relative">
+          {/* Section Header */}
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold font-heading mb-4">
+              Trade with Confidence
+            </h2>
+            <p className="text-lg text-text-secondary max-w-2xl mx-auto">
+              Experience professional-grade trading with TradingView charts, real-time data, and
+              powerful analysis tools
             </p>
           </div>
 
-          <div className="bg-bg-secondary p-8 rounded-lg border border-border-color">
-            <div className="w-12 h-12 bg-brand/20 rounded-lg flex items-center justify-center mb-4">
-              <svg
-                className="w-6 h-6 text-brand"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
+          {/* Trading Products Grid */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+            {/* Forex Card */}
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+              <div className="relative h-48 bg-gradient-to-br from-brand to-brand-secondary p-6">
+                <div className="absolute top-4 right-4">
+                  <img src="/images/icons/forex.svg" alt="" className="w-12 h-12 text-white" />
+                </div>
+                <div className="absolute bottom-6 left-6">
+                  <h3 className="text-2xl font-bold text-white mb-2">Forex</h3>
+                  <p className="text-white/90">Trade major, minor and exotic pairs</p>
+                </div>
+              </div>
+              <div className="p-6">
+                <ul className="space-y-3 text-sm text-text-secondary">
+                  <li className="flex items-center">
+                    <svg
+                      className="w-5 h-5 text-brand mr-2"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                    Leverage up to 1:500
+                  </li>
+                  <li className="flex items-center">
+                    <svg
+                      className="w-5 h-5 text-brand mr-2"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                    Spreads from 0.0 pips
+                  </li>
+                  <li className="flex items-center">
+                    <svg
+                      className="w-5 h-5 text-brand mr-2"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                    60+ currency pairs
+                  </li>
+                </ul>
+                <div className="mt-6">
+                  <Link
+                    to="/trading/forex"
+                    className="text-brand hover:text-brand-secondary font-semibold flex items-center"
+                  >
+                    Learn More
+                    <svg
+                      className="w-4 h-4 ml-1"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 5l7 7-7 7"
+                      />
+                    </svg>
+                  </Link>
+                </div>
+              </div>
             </div>
-            <h4 className="text-xl font-bold mb-3">Virtual Funds</h4>
-            <p className="text-text-secondary">
-              Start with virtual money approved by admins. Practice risk management, position
-              sizing, and margin calculations without financial risk.
-            </p>
+
+            {/* Crypto Card */}
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+              <div className="relative h-48 bg-gradient-to-br from-brand to-brand-secondary p-6">
+                <div className="absolute top-4 right-4">
+                  <img src="/images/icons/crypto.svg" alt="" className="w-12 h-12 text-white" />
+                </div>
+                <div className="absolute bottom-6 left-6">
+                  <h3 className="text-2xl font-bold text-white mb-2">Cryptocurrency</h3>
+                  <p className="text-white/90">24/7 crypto CFD trading</p>
+                </div>
+              </div>
+              <div className="p-6">
+                <ul className="space-y-3 text-sm text-text-secondary">
+                  <li className="flex items-center">
+                    <svg
+                      className="w-5 h-5 text-brand mr-2"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                    Leverage up to 1:20
+                  </li>
+                  <li className="flex items-center">
+                    <svg
+                      className="w-5 h-5 text-brand mr-2"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                    15+ cryptocurrencies
+                  </li>
+                  <li className="flex items-center">
+                    <svg
+                      className="w-5 h-5 text-brand mr-2"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                    Commission-free trading
+                  </li>
+                </ul>
+                <div className="mt-6">
+                  <Link
+                    to="/trading/crypto"
+                    className="text-brand hover:text-brand-secondary font-semibold flex items-center"
+                  >
+                    Learn More
+                    <svg
+                      className="w-4 h-4 ml-1"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 5l7 7-7 7"
+                      />
+                    </svg>
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Shares Card */}
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+              <div className="relative h-48 bg-gradient-to-br from-brand to-brand-secondary p-6">
+                <div className="absolute top-4 right-4">
+                  <img src="/images/icons/shares.svg" alt="" className="w-12 h-12 text-white" />
+                </div>
+                <div className="absolute bottom-6 left-6">
+                  <h3 className="text-2xl font-bold text-white mb-2">Share CFDs</h3>
+                  <p className="text-white/90">Trade global stocks</p>
+                </div>
+              </div>
+              <div className="p-6">
+                <ul className="space-y-3 text-sm text-text-secondary">
+                  <li className="flex items-center">
+                    <svg
+                      className="w-5 h-5 text-brand mr-2"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                    Leverage up to 1:20
+                  </li>
+                  <li className="flex items-center">
+                    <svg
+                      className="w-5 h-5 text-brand mr-2"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                    1000+ global shares
+                  </li>
+                  <li className="flex items-center">
+                    <svg
+                      className="w-5 h-5 text-brand mr-2"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                    Fractional trading
+                  </li>
+                </ul>
+                <div className="mt-6">
+                  <Link
+                    to="/trading/shares"
+                    className="text-brand hover:text-brand-secondary font-semibold flex items-center"
+                  >
+                    Learn More
+                    <svg
+                      className="w-4 h-4 ml-1"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 5l7 7-7 7"
+                      />
+                    </svg>
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="bg-bg-secondary p-8 rounded-lg border border-border-color">
-            <div className="w-12 h-12 bg-brand/20 rounded-lg flex items-center justify-center mb-4">
-              <svg
-                className="w-6 h-6 text-brand"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                />
-              </svg>
+          {/* Trading Features */}
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Advanced Charts */}
+            <div className="text-center">
+              <div className="w-16 h-16 bg-brand/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg
+                  className="w-8 h-8 text-brand"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  />
+                </svg>
+              </div>
+              <h3 className="text-xl font-bold mb-2">TradingView Charts</h3>
+              <p className="text-text-secondary">
+                Professional charting with advanced technical analysis tools
+              </p>
             </div>
-            <h4 className="text-xl font-bold mb-3">TradingView Charts</h4>
-            <p className="text-text-secondary">
-              Professional charting with TradingView Lightweight Charts. Multiple timeframes,
-              candlestick patterns, and technical analysis tools.
-            </p>
-          </div>
 
-          <div className="bg-bg-secondary p-8 rounded-lg border border-border-color">
-            <div className="w-12 h-12 bg-brand/20 rounded-lg flex items-center justify-center mb-4">
-              <svg
-                className="w-6 h-6 text-brand"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M13 10V3L4 14h7v7l9-11h-7z"
-                />
-              </svg>
+            {/* Real-Time Data */}
+            <div className="text-center">
+              <div className="w-16 h-16 bg-brand/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg
+                  className="w-8 h-8 text-brand"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M13 10V3L4 14h7v7l9-11h-7z"
+                  />
+                </svg>
+              </div>
+              <h3 className="text-xl font-bold mb-2">Lightning-Fast Execution</h3>
+              <p className="text-text-secondary">Zero commission with competitive spreads</p>
             </div>
-            <h4 className="text-xl font-bold mb-3">Advanced Order Types</h4>
-            <p className="text-text-secondary">
-              Market, limit, and stop orders. Set stop-loss and take-profit levels. Experience
-              realistic order execution with slippage.
-            </p>
-          </div>
 
-          <div className="bg-bg-secondary p-8 rounded-lg border border-border-color">
-            <div className="w-12 h-12 bg-brand/20 rounded-lg flex items-center justify-center mb-4">
-              <svg
-                className="w-6 h-6 text-brand"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-                />
-              </svg>
+            {/* Education */}
+            <div className="text-center">
+              <div className="w-16 h-16 bg-brand/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg
+                  className="w-8 h-8 text-brand"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
+                  />
+                </svg>
+              </div>
+              <h3 className="text-xl font-bold mb-2">Trading Education</h3>
+              <p className="text-text-secondary">Free webinars, tutorials and trading guides</p>
             </div>
-            <h4 className="text-xl font-bold mb-3">Risk Management</h4>
-            <p className="text-text-secondary">
-              Margin level monitoring, margin calls at 100%, automatic stop-out at 50%. Learn proper
-              risk management before trading real money.
-            </p>
-          </div>
-
-          <div className="bg-bg-secondary p-8 rounded-lg border border-border-color">
-            <div className="w-12 h-12 bg-brand/20 rounded-lg flex items-center justify-center mb-4">
-              <svg
-                className="w-6 h-6 text-brand"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"
-                />
-              </svg>
-            </div>
-            <h4 className="text-xl font-bold mb-3">IC Markets Interface</h4>
-            <p className="text-text-secondary">
-              Professional 4-panel layout inspired by IC Markets. Asset tree, market watch, trading
-              panel, and portfolio footer for complete market overview.
-            </p>
           </div>
         </div>
       </section>
@@ -365,12 +552,15 @@ export default function Landing() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-bg-tertiary border-t border-border-color py-8">
+      <footer className="bg-bg-tertiary border-t border-border-color py-8 mb-16">
         <div className="container mx-auto px-4 text-center text-text-secondary text-sm">
           <p>&copy; 2025 {APP_NAME}. All rights reserved.</p>
           <p className="mt-2">Paper trading platform for educational purposes only.</p>
         </div>
       </footer>
+
+      {/* Fixed Action Bar */}
+      <FixedActionBar />
     </div>
   );
 }

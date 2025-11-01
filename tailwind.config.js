@@ -1,30 +1,28 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        // Dark theme colors matching IC Markets style
-        'bg-primary': '#0f0f0f',
-        'bg-secondary': '#1a1a1a',
-        'bg-tertiary': '#0a0a0a',
+        // IC Markets inspired green theme
+        brand: '#00A859', // Primary green
+        'brand-secondary': '#28A745', // Secondary green
+        'bg-primary': '#1A1A1A',
+        'bg-secondary': '#222222',
+        'bg-tertiary': '#151515',
         'border-color': '#333333',
-        'text-primary': '#e0e0e0',
+        'text-primary': '#FFFFFF',
         'text-secondary': '#999999',
         'text-muted': '#666666',
-        'brand': '#4a9eff',
-        'success': '#26a69a',
-        'danger': '#ef5350',
-        'warning': '#ffa726',
-        'info': '#42a5f5',
-        'price-up': '#26a69a',
+        success: '#00A859',
+        danger: '#ef5350',
+        warning: '#ffa726',
+        info: '#42a5f5',
+        'price-up': '#00A859',
         'price-down': '#ef5350',
       },
     },
   },
-  plugins: [],
+  plugins: [require('@tailwindcss/aspect-ratio')],
   darkMode: 'class',
-}
+};

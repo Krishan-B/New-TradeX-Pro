@@ -1,6 +1,8 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Suspense, lazy } from 'react';
 import ProtectedRoute from './components/layout/ProtectedRoute';
+import { LiveChat } from './components/common/LiveChat';
+import { LoadingScreen } from './components/common/LoadingScreen';
 
 // Lazy load route components
 const Landing = lazy(() => import('./pages/Landing'));
@@ -14,12 +16,22 @@ const Positions = lazy(() => import('./pages/Positions'));
 const History = lazy(() => import('./pages/History'));
 const Settings = lazy(() => import('./pages/Settings'));
 
+// Trading Pages
+const ForexTrading = lazy(() => import('./pages/trading/ForexTrading'));
+const CommoditiesTrading = lazy(() => import('./pages/trading/CommoditiesTrading'));
+const IndicesTrading = lazy(() => import('./pages/trading/IndicesTrading'));
+const CryptoTrading = lazy(() => import('./pages/trading/CryptoTrading'));
+const SharesTrading = lazy(() => import('./pages/trading/SharesTrading'));
+// Platform Pages
+const MT4Platform = lazy(() => import('./pages/platforms/MT4Platform'));
+const MT5Platform = lazy(() => import('./pages/platforms/MT5Platform'));
+const CTraderPlatform = lazy(() => import('./pages/platforms/CTraderPlatform'));
+
 function App() {
   return (
     <Router>
-      <Suspense
-        fallback={<div className="flex items-center justify-center h-screen">Loading...</div>}
-      >
+      <LiveChat />
+      <Suspense fallback={<LoadingScreen />}>
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/login" element={<Login />} />
@@ -67,6 +79,18 @@ function App() {
               </ProtectedRoute>
             }
           />
+
+          {/* Trading Pages */}
+          <Route path="/trading/forex" element={<ForexTrading />} />
+          <Route path="/trading/commodities" element={<CommoditiesTrading />} />
+          <Route path="/trading/indices" element={<IndicesTrading />} />
+          <Route path="/trading/crypto" element={<CryptoTrading />} />
+          <Route path="/trading/shares" element={<SharesTrading />} />
+
+          {/* Platform Pages */}
+          <Route path="/platforms/mt4" element={<MT4Platform />} />
+          <Route path="/platforms/mt5" element={<MT5Platform />} />
+          <Route path="/platforms/ctrader" element={<CTraderPlatform />} />
 
           {/* Admin Route */}
           <Route

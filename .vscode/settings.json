@@ -10,6 +10,7 @@
   "[css]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
+  "css.lint.unknownAtRules": "ignore",
   "[scss]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
