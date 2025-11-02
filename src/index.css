@@ -1,4 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap');
+@font-face {
+  font-family: 'Euclid Circular A';
+  src: url('/fonts/Euclid-Circular-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Euclid Circular A';
+  src: url('/fonts/Euclid-Circular-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Euclid Circular A';
+  src: url('/fonts/Euclid-Circular-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -11,11 +34,13 @@
 }
 
 body {
-  font-family: 'Open Sans', sans-serif;
+  font-family: 'Euclid Circular A', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #1a1a1a;
-  color: #ffffff;
+  background-color: theme('colors.bg-primary');
+  color: theme('colors.text-primary');
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 h1,
@@ -24,8 +49,9 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 700;
+  font-family: 'Euclid Circular A', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 code {

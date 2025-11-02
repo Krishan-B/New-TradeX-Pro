@@ -7,11 +7,14 @@
     "dev": "vite",
     "type-check": "tsc --noEmit",
     "build": "tsc && vite build",
-    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "lint:fix": "eslint . --ext ts,tsx --fix",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0 --cache --cache-location .eslintcache",
+    "lint:fix": "eslint . --ext ts,tsx --fix --cache --cache-location .eslintcache",
     "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json,css,html}\"",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,js,jsx,json,css,html}\"",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "migrate:supabase": "bash ./scripts/migrate_supabase.sh",
+    "test": "vitest",
+    "test:watch": "vitest --watch"
   },
   "dependencies": {
     "@mantine/core": "^7.4.0",
@@ -51,6 +54,7 @@
     "prettier": "^2.8.8",
     "rimraf": "^5.0.10",
     "rollup-plugin-visualizer": "^6.0.5",
+    "supabase": "^2.54.11",
     "tailwindcss": "^3.4.1",
     "typescript": "5.3.3",
     "vite": "^5.0.11"

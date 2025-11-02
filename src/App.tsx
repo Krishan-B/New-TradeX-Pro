@@ -3,6 +3,7 @@ import { Suspense, lazy } from 'react';
 import ProtectedRoute from './components/layout/ProtectedRoute';
 import { LiveChat } from './components/common/LiveChat';
 import { LoadingScreen } from './components/common/LoadingScreen';
+import { Notifications } from '@mantine/notifications';
 
 // Lazy load route components
 const Landing = lazy(() => import('./pages/Landing'));
@@ -30,6 +31,7 @@ const CTraderPlatform = lazy(() => import('./pages/platforms/CTraderPlatform'));
 function App() {
   return (
     <Router>
+      <Notifications />
       <LiveChat />
       <Suspense fallback={<LoadingScreen />}>
         <Routes>

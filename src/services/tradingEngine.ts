@@ -8,6 +8,8 @@ import {
   hasSufficientMargin,
   shouldClosePosition,
 } from '../utils/calculations';
+import { showStopOutNotification } from '../utils/notifications';
+// No-op placeholder to ensure file context — will modify further
 import {
   ORDER_EXECUTION_DELAY_MIN,
   ORDER_EXECUTION_DELAY_MAX,
@@ -323,6 +325,7 @@ export async function checkStopOut(userId: string): Promise<void> {
     }
 
     // Close positions one by one until margin level > 50%
+    let closedCount = 0;
     for (const position of positions) {
       const { data: currentWallet } = await supabase
         .from('wallets')
@@ -336,6 +339,7 @@ export async function checkStopOut(userId: string): Promise<void> {
 
       // Close position at current price
       await closePosition(position.id, position.current_price);
+      closedCount += 1;
 
       // Log stop-out transaction
       await supabase.from('transactions').insert({
@@ -347,6 +351,15 @@ export async function checkStopOut(userId: string): Promise<void> {
         reference_id: position.id,
         admin_note: 'Automatic stop-out due to low margin level',
       });
+    }
+
+    // Notify user if any positions were closed by stop-out
+    if (closedCount > 0) {
+      try {
+        showStopOutNotification(closedCount);
+      } catch (e) {
+        console.warn('Failed to show stop-out notification', e);
+      }
     }
   } catch (error) {
     console.error('Stop-out check error:', error);

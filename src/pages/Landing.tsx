@@ -13,118 +13,162 @@ export default function Landing() {
 
 function renderContent() {
   return (
-    <div className="min-h-screen bg-white text-text-dark">
+    <div className="min-h-screen bg-black text-white">
       {/* Header */}
       <MainNavigation />
-
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand to-brand-secondary text-white">
-        {/* Globe Background */}
-        <div className="absolute inset-0 opacity-20">
-          <img src="/images/globe-bg.svg" alt="" className="w-full h-full object-cover" />
+      <section className="relative overflow-hidden bg-black text-white min-h-screen flex items-center">
+        {/* Pattern Background */}
+        <div className="absolute inset-0">
+          <div className="grid grid-cols-12 gap-2">
+            {Array.from({ length: 144 }).map((_, i) => (
+              <div
+                key={i}
+                className="text-[#39ff14] text-4xl font-bold opacity-[0.15] transform transition-all duration-1000"
+                style={{
+                  opacity: Math.random() * 0.3 + 0.1,
+                  animation: `pulse ${Math.random() * 2 + 2}s infinite`,
+                }}
+              >
+                +
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Earth Background */}
+        <div className="absolute bottom-0 w-full h-[60vh] bg-[url('/images/earth-space.jpg')] bg-cover bg-bottom opacity-50 mix-blend-screen">
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
         </div>
 
         {/* Content */}
-        <div className="container mx-auto px-4 py-24 relative">
-          <div className="max-w-5xl mx-auto text-center">
-            {/* Partner Badge */}
-            <div className="inline-flex items-center bg-white/10 rounded-full px-4 py-1 mb-8">
-              <span className="text-sm opacity-90">Produced in partnership with Bloomberg</span>
+        <div className="container mx-auto px-4 py-32 relative">
+          <div className="max-w-6xl mx-auto text-center">
+            {/* Bloomberg Partnership */}
+            <div className="mb-12 opacity-90">
+              <p className="text-white/70 mb-3 tracking-wider text-lg">
+                Produced in Partnership with
+              </p>
+              <img
+                src="/images/bloomberg-media-studios.svg"
+                alt="Bloomberg Media Studios"
+                className="h-14 mx-auto filter brightness-0 invert"
+              />
             </div>
 
-            {/* Main Title */}
-            <h2 className="text-5xl md:text-7xl font-bold font-heading mb-6">TX Your Trade 5</h2>
-            <p className="text-xl md:text-2xl mb-8 opacity-90">
-              Explore the latest season of TXYT with leading experts
-            </p>
-
-            {/* Video Player */}
-            <div className="relative w-full max-w-4xl mx-auto mb-12 rounded-lg overflow-hidden shadow-2xl">
-              <div className="aspect-w-16 aspect-h-9 bg-black/50">
-                <iframe
-                  src="https://www.youtube.com/embed/your-video-id?autoplay=0&controls=1&modestbranding=1"
-                  title="TradeX Pro Platform Tour"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  className="w-full h-full"
-                ></iframe>
+            {/* IC Your Trade 5 Logo & Content */}
+            <div className="mb-16 transform">
+              <div className="text-[120px] font-black tracking-tight leading-none mb-8">
+                <span className="text-white">IC YOUR TRADE</span>
+                <span className="text-[#39ff14] ml-4 animate-pulse">5</span>
               </div>
-            </div>
+              <p className="text-3xl text-white/90 mb-12 font-light tracking-wide">
+                Explore the latest season of ICYT with leading experts.
+              </p>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Link to="/demo">
+              {/* Video Player */}
+              <div className="relative w-full max-w-5xl mx-auto mb-12 rounded-xl overflow-hidden shadow-[0_0_30px_rgba(57,255,20,0.15)]">
+                <div className="aspect-w-16 aspect-h-9 bg-black">
+                  <iframe
+                    src="https://www.youtube.com/embed/your-video-id?autoplay=0&controls=1&modestbranding=1"
+                    title="IC Your Trade 5"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    className="w-full h-full"
+                  ></iframe>
+                </div>
+              </div>
+
+              {/* CTA Button */}
+              <div className="flex justify-center">
                 <Button
                   size="xl"
-                  className="bg-white text-brand hover:bg-white/90 h-14 px-8 text-lg font-bold"
+                  className="bg-[#39ff14] text-black transition-all duration-300 h-16 px-16 text-xl font-bold rounded-lg hover:scale-105 hover:shadow-[0_0_30px_rgba(57,255,20,0.5)] tracking-wide"
                 >
                   Watch Now
                 </Button>
-              </Link>
+              </div>
             </div>
           </div>
-        </div>
+          {/* Bottom Stats Bar */}
+          <div className="fixed bottom-0 left-0 right-0 bg-black/90 border-t border-[#39ff14]/20 backdrop-blur-md z-50">
+            <div className="container mx-auto px-4 py-4 flex flex-wrap md:flex-nowrap justify-between items-center gap-6">
+              {/* Trustpilot Rating */}
+              <div className="flex items-center gap-3">
+                <img
+                  src="/images/badges/trustpilot.svg"
+                  alt="Trustpilot"
+                  className="h-6 brightness-0 invert"
+                />
+                <div className="flex gap-1">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <span key={i} className="text-[#39ff14] text-xl">
+                      ★
+                    </span>
+                  ))}
+                </div>
+                <a
+                  href="#"
+                  className="text-sm text-white hover:text-[#39ff14] transition-colors duration-200"
+                >
+                  Excellent on Trustpilot
+                </a>
+              </div>
 
-        {/* Bottom Stats Bar */}
-        <div className="w-full border-t border-white/10 bg-white/5 backdrop-blur-sm">
-          <div className="container mx-auto px-4 py-4 flex flex-wrap md:flex-nowrap justify-between items-center gap-6">
-            {/* Trustpilot Rating */}
-            <div className="flex items-center gap-2">
-              <img src="/images/badges/trustpilot-stars.svg" alt="5 Star Rating" className="h-6" />
-              <span className="text-sm opacity-90">Excellent on Trustpilot</span>
+              {/* Open Account Button */}
+              <Button className="bg-[#39ff14] hover:bg-[#39ff14]/90 text-black transition-all duration-300 px-8 py-3 rounded-lg font-bold hover:shadow-[0_0_20px_rgba(57,255,20,0.3)] hover:scale-105">
+                Open an Account
+              </Button>
+
+              {/* Live Support */}
+              <button className="flex items-center gap-2 text-white hover:text-[#39ff14] transition-colors duration-200">
+                <span className="material-icons">chat</span>
+                <span className="text-sm font-bold">24/7 Support</span>
+              </button>
             </div>
-
-            {/* Social Proof Stats */}
-            <div className="flex flex-wrap gap-8">
-              <div className="flex flex-col">
-                <span className="text-xl font-bold">$1.1T+</span>
-                <span className="text-sm opacity-90">Monthly Volume</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="text-xl font-bold">89,000+</span>
-                <span className="text-sm opacity-90">Active Clients</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="text-xl font-bold">0.0 ms</span>
-                <span className="text-sm opacity-90">Execution Speed</span>
-              </div>
-            </div>
-
-            {/* Live Support */}
-            <button className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-              <img src="/images/icons/chat-bubble.svg" alt="Chat" className="h-6 w-6" />
-              <span className="text-sm">24/7 Support</span>
-            </button>
           </div>
         </div>
       </section>
-
       {/* Trust Indicators */}
-      <section className="bg-bg-secondary py-12">
+      <section className="bg-black/50 py-12 border-y border-[#39ff14]/10">
         <div className="container mx-auto px-4">
           <TrustIndicators className="max-w-4xl mx-auto" />
         </div>
       </section>
-
       {/* Key Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mt-16">
-        <div className="bg-bg-secondary p-4 rounded-lg border border-border-color">
-          <div className="text-3xl font-bold text-brand mb-1">5</div>
-          <div className="text-sm text-text-secondary">Asset Classes</div>
+        <div className="bg-black p-6 rounded-xl border border-[#39ff14]/20 hover:border-[#39ff14]/40 transition-all duration-300">
+          <div className="text-4xl font-bold text-[#39ff14] mb-2">5</div>
+          <div className="text-sm text-white/70">Asset Classes</div>
         </div>
-        <div className="bg-bg-secondary p-4 rounded-lg border border-border-color">
-          <div className="text-3xl font-bold text-brand mb-1">17+</div>
-          <div className="text-sm text-text-secondary">Symbols</div>
+        <div className="bg-black p-6 rounded-xl border border-[#39ff14]/20 hover:border-[#39ff14]/40 transition-all duration-300">
+          <div className="text-4xl font-bold text-[#39ff14] mb-2">17+</div>
+          <div className="text-sm text-white/70">Symbols</div>
         </div>
-        <div className="bg-bg-secondary p-4 rounded-lg border border-border-color">
-          <div className="text-3xl font-bold text-brand mb-1">1:500</div>
-          <div className="text-sm text-text-secondary">Max Leverage</div>
+        <div className="bg-black p-6 rounded-xl border border-[#39ff14]/20 hover:border-[#39ff14]/40 transition-all duration-300">
+          <div className="text-4xl font-bold text-[#39ff14] mb-2">1:500</div>
+          <div className="text-sm text-white/70">Max Leverage</div>
         </div>
-        <div className="bg-bg-secondary p-4 rounded-lg border border-border-color">
-          <div className="text-3xl font-bold text-brand mb-1">24/5</div>
-          <div className="text-sm text-text-secondary">Trading Hours</div>
+        <div className="bg-black p-6 rounded-xl border border-[#39ff14]/20 hover:border-[#39ff14]/40 transition-all duration-300">
+          <div className="text-4xl font-bold text-[#39ff14] mb-2">24/5</div>
+          <div className="text-sm text-white/70">Trading Hours</div>
+        </div>
+      </div>{' '}
+      {/* Chat Widget */}
+      {/* Chat Widget */}
+      <div className="fixed bottom-24 right-6 z-50">
+        <div className="flex flex-col items-end space-y-3">
+          <div className="bg-white rounded-lg p-3 shadow-lg max-w-xs">
+            <p className="text-black text-sm">Hi!</p>
+          </div>
+          <div className="bg-white rounded-lg p-3 shadow-lg max-w-xs">
+            <p className="text-black text-sm">How can I help you?</p>
+          </div>
+          <button className="w-14 h-14 bg-[#39ff14] rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(57,255,20,0.3)] hover:shadow-[0_0_30px_rgba(57,255,20,0.5)] transition-all duration-300 hover:scale-105">
+            <span className="material-icons text-black text-2xl">chat</span>
+          </button>
         </div>
       </div>
-
+      {/* Trading Features Section */}
       {/* Trading Features Section */}
       <section className="relative py-24 overflow-hidden">
         {/* Background Pattern */}
@@ -462,103 +506,70 @@ function renderContent() {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth={2}
-                    d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
+                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
                   />
                 </svg>
               </div>
-              <h3 className="text-xl font-bold mb-2">Trading Education</h3>
-              <p className="text-text-secondary">Free webinars, tutorials and trading guides</p>
+              <h3 className="text-xl font-bold mb-2">Comprehensive Education</h3>
+              <p className="text-text-secondary">Learn from industry experts and master trading</p>
             </div>
           </div>
         </div>
       </section>
-
       {/* How It Works Section */}
-      <section className="bg-bg-secondary py-20">
+      <section className="bg-black py-20 border-y border-[#39ff14]/10">
         <div className="container mx-auto px-4">
-          <h3 className="text-4xl font-bold text-center mb-4">How It Works</h3>
-          <p className="text-center text-text-secondary mb-12 max-w-2xl mx-auto">
+          <h3 className="text-5xl font-black text-center mb-4 tracking-tight">How It Works</h3>
+          <p className="text-center text-white/70 mb-12 max-w-2xl mx-auto text-lg">
             Get started in minutes with our streamlined onboarding process
           </p>
 
           <div className="max-w-4xl mx-auto">
             <div className="flex flex-col md:flex-row gap-8 items-center mb-8">
-              <div className="flex-shrink-0 w-16 h-16 bg-brand text-white rounded-full flex items-center justify-center text-2xl font-bold">
+              <div className="flex-shrink-0 w-16 h-16 bg-[#39ff14] text-black rounded-full flex items-center justify-center text-2xl font-black shadow-[0_0_20px_rgba(57,255,20,0.3)]">
                 1
-              </div>
-              <div className="flex-1">
-                <h4 className="text-xl font-bold mb-2">Register Your Account</h4>
-                <p className="text-text-secondary">
-                  Complete our 4-step registration: account creation, personal information, trading
-                  experience, and KYC document upload (passport/ID + proof of address).
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-col md:flex-row gap-8 items-center mb-8">
-              <div className="flex-shrink-0 w-16 h-16 bg-brand text-white rounded-full flex items-center justify-center text-2xl font-bold">
-                2
-              </div>
-              <div className="flex-1">
-                <h4 className="text-xl font-bold mb-2">KYC Verification</h4>
-                <p className="text-text-secondary">
-                  Our admin team reviews your documents within 1-2 business days. You'll receive an
-                  email notification once approved with your initial virtual balance.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-col md:flex-row gap-8 items-center mb-8">
-              <div className="flex-shrink-0 w-16 h-16 bg-brand text-white rounded-full flex items-center justify-center text-2xl font-bold">
-                3
-              </div>
-              <div className="flex-1">
-                <h4 className="text-xl font-bold mb-2">Start Trading</h4>
-                <p className="text-text-secondary">
-                  Access the full trading platform with your virtual funds. Practice with real
-                  market data, test strategies, and learn without financial risk.
-                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
-
       {/* CTA Section */}
       <section className="container mx-auto px-4 py-20 text-center">
-        <h3 className="text-4xl font-bold mb-4">Ready to Start Your Trading Journey?</h3>
-        <p className="text-xl text-text-secondary mb-8 max-w-2xl mx-auto">
+        <h3 className="text-6xl font-black mb-6 tracking-tight">
+          Ready to Start Your Trading Journey?
+        </h3>
+        <p className="text-2xl text-white/70 mb-10 max-w-2xl mx-auto font-light">
           Join traders worldwide learning to trade with zero risk
         </p>
         <Link to="/register">
-          <Button size="xl" className="bg-brand hover:bg-brand/80 h-14 px-12 text-lg font-bold">
+          <Button
+            size="xl"
+            className="bg-[#39ff14] hover:bg-[#39ff14]/90 text-black h-16 px-16 text-xl font-bold rounded-lg hover:shadow-[0_0_30px_rgba(57,255,20,0.5)] hover:scale-105 transition-all duration-300"
+          >
             Create Free Account
           </Button>
         </Link>
-        <p className="text-sm text-text-secondary mt-4">
+        <p className="text-sm text-white/50 mt-6">
           No credit card required • Virtual funds provided after KYC approval
         </p>
       </section>
-
       {/* Legal Disclaimer */}
-      <section className="bg-bg-tertiary border-t border-border-color py-8">
+      <section className="bg-black border-t border-[#39ff14]/10 py-8">
         <div className="container mx-auto px-4">
-          <div className="p-6 bg-warning/10 border border-warning rounded-lg">
-            <p className="text-sm text-text-secondary text-center">
-              <span className="font-bold text-warning">⚠️ DISCLAIMER:</span> {LEGAL_DISCLAIMER}
+          <div className="p-6 bg-[#39ff14]/5 border border-[#39ff14]/20 rounded-xl">
+            <p className="text-sm text-white/70 text-center">
+              <span className="font-bold text-[#39ff14]">⚠️ DISCLAIMER:</span> {LEGAL_DISCLAIMER}
             </p>
           </div>
         </div>
       </section>
-
       {/* Footer */}
-      <footer className="bg-bg-tertiary border-t border-border-color py-8 mb-16">
-        <div className="container mx-auto px-4 text-center text-text-secondary text-sm">
+      <footer className="bg-black border-t border-[#39ff14]/10 py-8 mb-16">
+        <div className="container mx-auto px-4 text-center text-white/50 text-sm">
           <p>&copy; 2025 {APP_NAME}. All rights reserved.</p>
           <p className="mt-2">Paper trading platform for educational purposes only.</p>
         </div>
       </footer>
-
       {/* Fixed Action Bar */}
       <FixedActionBar />
     </div>

@@ -1,52 +1,85 @@
-import { useEffect } from 'react';
-
 interface TrustIndicatorsProps {
   className?: string;
+  variant?: 'dark' | 'light';
 }
 
-export const TrustIndicators = ({ className = '' }: TrustIndicatorsProps) => {
-  useEffect(() => {
-    // Load Trustpilot widget script
-    const script = document.createElement('script');
-    script.src = 'https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js';
-    script.async = true;
-    document.head.appendChild(script);
-
-    return () => {
-      document.head.removeChild(script);
-    };
-  }, []);
+export const TrustIndicators = ({ className = '', variant = 'dark' }: TrustIndicatorsProps) => {
+  const badgeColor = variant === 'dark' ? 'border-border-color' : 'border-gray-200';
+  const textColor = variant === 'dark' ? 'text-text-primary' : 'text-gray-600';
 
   return (
-    <div className={`flex flex-col gap-6 ${className}`}>
-      {/* Trustpilot Widget */}
-      <div
-        className="trustpilot-widget"
-        data-locale="en-US"
-        data-template-id="5419b732-a4e8-4af5-9225-74dcc64f3b4c"
-        data-businessunit-id="YOUR_BUSINESS_UNIT_ID"
-        data-style-height="24px"
-        data-style-width="100%"
-        data-theme="light"
-      >
-        <a href="https://www.trustpilot.com/review/tradexpro.com" target="_blank" rel="noopener">
-          Trustpilot
-        </a>
+    <div className={`space-y-12 ${className}`}>
+      {/* Regulatory Badges */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div
+          className={`flex flex-col items-center justify-center p-6 border ${badgeColor} rounded-lg hover:border-brand transition-colors duration-200`}
+        >
+          <img src="/images/badges/asic-logo.svg" alt="ASIC Regulated" className="h-12 mb-4" />
+          <span className={`text-sm ${textColor} text-center`}>
+            Australian Securities and Investments Commission
+          </span>
+        </div>
+        <div
+          className={`flex flex-col items-center justify-center p-6 border ${badgeColor} rounded-lg hover:border-brand transition-colors duration-200`}
+        >
+          <img src="/images/badges/cysec-logo.svg" alt="CySEC Regulated" className="h-12 mb-4" />
+          <span className={`text-sm ${textColor} text-center`}>
+            Cyprus Securities and Exchange Commission
+          </span>
+        </div>
+        <div
+          className={`flex flex-col items-center justify-center p-6 border ${badgeColor} rounded-lg hover:border-brand transition-colors duration-200`}
+        >
+          <img src="/images/badges/fca-logo.svg" alt="FCA Regulated" className="h-12 mb-4" />
+          <span className={`text-sm ${textColor} text-center`}>Financial Conduct Authority UK</span>
+        </div>
+        <div
+          className={`flex flex-col items-center justify-center p-6 border ${badgeColor} rounded-lg hover:border-brand transition-colors duration-200`}
+        >
+          <img src="/images/badges/fsca-logo.svg" alt="FSCA Regulated" className="h-12 mb-4" />
+          <span className={`text-sm ${textColor} text-center`}>
+            Financial Sector Conduct Authority
+          </span>
+        </div>
       </div>
 
-      {/* Trust Badges */}
-      <div className="flex flex-wrap justify-center gap-6">
-        <div className="flex items-center gap-2 bg-white/10 rounded px-3 py-2">
-          <img src="/images/badges/ssl-secure.svg" alt="SSL Secure" className="h-8" />
-          <span className="text-sm">256-bit SSL Security</span>
+      {/* Security & Compliance Badges */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className={`flex items-center gap-3 p-4 border ${badgeColor} rounded-lg`}>
+          <div className="w-12 h-12 flex items-center justify-center bg-brand/10 rounded-full">
+            <span className="material-icons text-brand text-2xl">security</span>
+          </div>
+          <div>
+            <div className={`font-semibold ${textColor}`}>SSL Secure</div>
+            <div className="text-sm text-text-secondary">256-bit encryption</div>
+          </div>
         </div>
-        <div className="flex items-center gap-2 bg-white/10 rounded px-3 py-2">
-          <img src="/images/badges/gdpr-compliant.svg" alt="GDPR" className="h-8" />
-          <span className="text-sm">GDPR Compliant</span>
+        <div className={`flex items-center gap-3 p-4 border ${badgeColor} rounded-lg`}>
+          <div className="w-12 h-12 flex items-center justify-center bg-brand/10 rounded-full">
+            <span className="material-icons text-brand text-2xl">shield</span>
+          </div>
+          <div>
+            <div className={`font-semibold ${textColor}`}>Segregated Funds</div>
+            <div className="text-sm text-text-secondary">Tier-1 Banks</div>
+          </div>
         </div>
-        <div className="flex items-center gap-2 bg-white/10 rounded px-3 py-2">
-          <img src="/images/badges/cloud-protected.svg" alt="Cloud Protected" className="h-8" />
-          <span className="text-sm">Cloud Protected</span>
+        <div className={`flex items-center gap-3 p-4 border ${badgeColor} rounded-lg`}>
+          <div className="w-12 h-12 flex items-center justify-center bg-brand/10 rounded-full">
+            <span className="material-icons text-brand text-2xl">gavel</span>
+          </div>
+          <div>
+            <div className={`font-semibold ${textColor}`}>Regulated</div>
+            <div className="text-sm text-text-secondary">Multi-jurisdiction</div>
+          </div>
+        </div>
+        <div className={`flex items-center gap-3 p-4 border ${badgeColor} rounded-lg`}>
+          <div className="w-12 h-12 flex items-center justify-center bg-brand/10 rounded-full">
+            <span className="material-icons text-brand text-2xl">verified_user</span>
+          </div>
+          <div>
+            <div className={`font-semibold ${textColor}`}>GDPR</div>
+            <div className="text-sm text-text-secondary">Compliant</div>
+          </div>
         </div>
       </div>
     </div>

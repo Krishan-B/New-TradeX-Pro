@@ -1,0 +1,39 @@
+name: Supabase Migrations
+
+on:
+  workflow_dispatch:
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y postgresql-client
+
+      - name: Run SQL migrations against Supabase
+        env:
+          DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "Missing secret SUPABASE_DB_URL. Set it to your Supabase Postgres connection string (postgres://...) in repository secrets.";
+            exit 1;
+          fi
+
+          set -euo pipefail
+          echo "Applying migrations from supabase/migrations"
+
+          # iterate files in numeric order and apply each
+          for f in $(ls -1 supabase/migrations/*.sql | sort); do
+            echo "--- Applying $f ---"
+            psql "$DATABASE_URL" -f "$f"
+            echo "--- Done $f ---"
+          done
+
+          echo "All migrations applied."
